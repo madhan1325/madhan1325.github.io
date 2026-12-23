@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Madhan Kumar, motion graphics designer and video editor</title>
 <meta name="description" content="Madhan Kumar makes motion graphics, video edits and posters in Chennai. See short films, product demos, reels and poster design.">
-<meta name="theme-color" content="#FFF9EC">
+<meta name="theme-color" content="#2A1B5A">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Madhan Kumar, motion graphics designer and video editor">
@@ -18,16 +18,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arima:wght@400..700&family=Caprasimo&family=Elsie+Swash+Caps:wght@900&family=Sansita+Swashed:wght@800&display=swap">
-<link rel="preload" as="image" href="assets/img/me-key.webp">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="preload" as="image" type="image/avif" href="assets/img/me-key.avif" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=7">
 <script>document.documentElement.className = 'js'</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 
 <nav class="bar" aria-label="Main">
-  <a class="bar-n" href="#top">Madhan Kumar</a>
-  <div><a href="#work">Work</a><a href="#about">About</a><a href="#book">Contact</a></div>
+  <a class="bar-n" href="#top" aria-label="Madhan Kumar, back to top">Madhan<span>&nbsp;Kumar</span></a>
+  <div><a href="#work">Work</a><a href="#about">About</a><a class="stub" href="#book">Book me</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -35,9 +35,9 @@
     <i class="sun" aria-hidden="true"></i>
     <i class="skyline" aria-hidden="true"></i>
     <div class="me" id="me" role="img" aria-label="Madhan Kumar lowering his sunglasses, printed as a film poster">
-      <img src="assets/img/me-under.webp" alt="" width="1080" height="1620">
-      <img src="assets/img/me-colour.webp" alt="" width="1080" height="1620">
-      <img src="assets/img/me-key.webp" alt="" width="1080" height="1620" fetchpriority="high">
+      <picture><source type="image/avif" srcset="assets/img/me-under.avif"><img src="assets/img/me-under.webp" alt="" width="1080" height="1620"></picture>
+      <picture><source type="image/avif" srcset="assets/img/me-colour.avif"><img src="assets/img/me-colour.webp" alt="" width="1080" height="1620"></picture>
+      <picture><source type="image/avif" srcset="assets/img/me-key.avif"><img src="assets/img/me-key.webp" alt="" width="1080" height="1620" fetchpriority="high"></picture>
     </div>
     <div class="intro">
       <p class="tamil" lang="ta">மதன் குமார்</p>
@@ -54,7 +54,7 @@
 </main>
 
 <section class="lower">
-  <div class="scene" aria-hidden="true"><img src="assets/art/night.svg" alt="" width="2400" height="760" loading="lazy"><img class="ride" src="assets/art/auto.svg" alt="" loading="lazy"></div>
+  <div class="scene" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2400 760'/%3E" data-src="assets/art/night.svg" alt="" width="2400" height="760"><img class="ride" src="assets/art/auto.svg" alt="" loading="lazy"></div>
   <div class="desk">
   <article class="notice" id="about">
     <h2>About</h2>
@@ -98,7 +98,13 @@
     </div>
   </form>
   </div>
-  <footer><span>© 2026 Madhan Kumar</span><a href="#top">Back to top</a></footer>
+  <footer class="end">
+    <div class="drape" aria-hidden="true"><i></i><i></i></div>
+    <p class="fin"><span lang="ta">முற்றும்</span><small>The end</small></p>
+    <button class="cta" type="button" data-reel><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Play showreel</button>
+    <nav aria-label="Work sections"><a href="#films">Films and music</a><a href="#motion">Motion and product</a><a href="#reels">Reels</a><a href="#design">Posters and carousels</a></nav>
+    <div class="credits"><span>© 2026 Madhan Kumar</span><a href="#top">Back to top</a></div>
+  </footer>
 </section>
 
 <dialog id="player" aria-label="Player">
@@ -107,7 +113,7 @@
 </dialog>
 <svg id="inks" width="0" height="0" aria-hidden="true" style="position:absolute"></svg>
 <noscript><p style="padding:24px;font:18px sans-serif">The poster wall needs JavaScript. You can see my work at <a href="https://www.instagram.com/madhan.png/">instagram.com/madhan.png</a>.</p></noscript>
-<script src="js/work.js?v=6"></script>
-<script src="js/site.js?v=6"></script>
+<script src="js/work.js?v=7"></script>
+<script src="js/site.js?v=7"></script>
 </body>
 </html>
