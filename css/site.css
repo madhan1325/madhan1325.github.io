@@ -129,11 +129,11 @@ picture{display:contents}
 /* phones crop the drawing, so the layers use the same crop */
 @media(max-width:760px){.live-art{width:auto;height:300px;left:var(--at,50%);transform:translateX(calc(var(--at,50%)*-1))}}
 /*END SCENES*/
-/* a fan standee looks over the cinema roof: Thalapathy Vijay. Touch him and he stands up */
-.egg{position:absolute;z-index:1;left:55.5%;bottom:47.6%;width:9.7%;aspect-ratio:1/1.02}
-.egg span{position:absolute;inset:-30% -12% 0;overflow:hidden}
-.egg img{position:absolute;left:9.7%;bottom:0;width:80.6%;height:auto;transform:translateY(22%) rotate(-2deg);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
-.egg b{position:absolute;z-index:1;left:84%;top:-14%;padding:.32em .7em .12em;border-radius:1.2em 1.2em 1.2em .2em;background:var(--rani);color:var(--cream);font:700 clamp(17px,1.7vw,30px)/1.3 var(--f);white-space:nowrap;scale:0;rotate:5deg;transform-origin:0 100%;transition:scale .3s cubic-bezier(.3,1.7,.4,1)}
+/* Thalapathy Vijay comes up with the sun behind the sea. He is a layer of the sunset, so boats and waves pass in front */
+.egg{position:absolute;left:50.8%;bottom:31.7%;width:23.4%;height:51.8%;pointer-events:auto}
+.egg span{position:absolute;inset:0;overflow:hidden}
+.egg img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(7.5%);transition:transform .6s cubic-bezier(.3,1.5,.4,1)}
+.egg b{position:absolute;z-index:1;left:76%;top:2%;padding:.32em .7em .12em;border-radius:1.2em 1.2em 1.2em .2em;background:var(--ink);color:var(--gold);font:700 clamp(17px,2vw,36px)/1.3 var(--f);white-space:nowrap;scale:0;rotate:5deg;transform-origin:0 100%;transition:scale .3s cubic-bezier(.3,1.7,.4,1)}
 .egg:hover img,.egg:focus-visible img,.egg.hi img{transform:none}
 .egg:hover b,.egg:focus-visible b,.egg.hi b{scale:1}
 /* drawn things standing between the posters */
@@ -193,23 +193,20 @@ picture{display:contents}
 .film .cr{position:relative;left:auto;right:auto;bottom:auto;padding:.55em 4.5cqw .4em;background:var(--cb,transparent);color:var(--cc);font-size:clamp(15px,4.1cqw,21px);gap:0 1em}
 .film .pic video.live{z-index:2}
 
-/* Split: one man cut down the middle. His negative on paper, and the night he is really in.
-   The line runs through the title and the credits as well */
-.p-split{--g:#0D0C16;--fb:none;--cc:#FFF6E6}
-.p-split .neg,.p-split .pos{top:-5cqh;bottom:-5cqh;width:50%;overflow:hidden;transition:transform .7s var(--out)}
-.p-split .neg{left:0;background:#FFF4DC}.p-split .pos{right:0;background:#0D0C16}
-.film.p-split .pic img{inset:5cqh auto auto 0;width:100%;height:78cqh;object-fit:cover;object-position:100% 0}
-.film.p-split .pic .l-split-r{object-position:0 0}
-.p-split .neg::after,.p-split .pos::after{content:"";position:absolute;inset:55cqh 0 auto;height:29cqh;background:linear-gradient(rgba(255,244,220,0),#FFF4DC 72%)}
-.p-split .pos::after{background:linear-gradient(rgba(13,12,22,0),#0D0C16 72%)}
-.p-split.on .neg{transform:translateY(-3.4cqh)}.p-split.on .pos{transform:translateY(3.4cqh)}
-.film.p-split .pic video.live{inset:0 0 auto 50%;width:50%;height:72cqh;object-position:86% 50%;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
-/* the film's own lettering, traced from its title card, changes ink where it crosses the line */
-.p-split .ttl{padding-bottom:1cqh}
-.p-split .mark{--w:58cqw;width:var(--w);aspect-ratio:1580/1512;margin-left:calc(50cqw - var(--w)*.625);background:linear-gradient(90deg,#1A0A12 62.5%,#FFF6E6 0);-webkit-mask:url(../assets/img/films/t-split.svg) 0 0/100% 100%;mask:url(../assets/img/films/t-split.svg) 0 0/100% 100%}
-.p-split .cr{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:.2em 0 .5em}
-.p-split .cr span{padding:0 4cqw}
-.p-split .cr span:first-child{color:#1A0A12}
+/* Split: one moment from the film, ripped across. He is on one piece, the man behind him on the other.
+   Pull the pieces apart and the film is running in the gap */
+.p-split{--g:#FFF4DC;--fb:none;--cc:#FFF6E6}
+.p-split .rip{z-index:3;inset:0;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(24,6,16,.5));transition:transform .75s var(--out)}
+.film.p-split .pic .rip img{inset:0 0 auto;height:auto}
+.film.p-split .pic .two img{inset:auto 0 0}
+.p-split.on .rip{transform:translate(-5cqw,-15cqh) rotate(-3deg)}.p-split.on .two{transform:translate(5cqw,15cqh) rotate(-3deg)}
+.film.p-split .pic video.live{object-position:50% 50%}
+.p-split .foot{inset:0}
+/* the film's own lettering, traced from its title card, sits in the tear */
+.p-split .ttl{position:absolute;left:21cqw;top:calc(51cqh - 27cqw)}
+.p-split .mark{width:58cqw;aspect-ratio:1580/1512;background:#B3121D;-webkit-mask:url(../assets/img/films/t-split.svg) 0 0/100% 100%;mask:url(../assets/img/films/t-split.svg) 0 0/100% 100%;transition:background .3s}
+.p-split.on.rolling .mark{background:#FFF6E6}
+.film.p-split .cr{position:absolute;inset:auto 0 0;padding-bottom:.6em}
 
 /* D50: the original artwork, with the lead lifted off it */
 .film.own{--g:#170F1A;--fb:#170F1A;--cc:#FFF6E6;--bar-h:clamp(40px,3.6vw,64px)}
@@ -229,49 +226,45 @@ picture{display:contents}
 .film.p-doocti .pic img{object-position:50% 50%}
 .p-doocti.on .l-doocti{transform:scale(1.03)}
 
-/* Underground Methods: he climbs out of a tunnel */
-.p-under{--g:#3DDC7C;--fb:none;--cc:#0B1510}
-.film.p-under .tunnel{left:47cqw;top:11cqw;width:50cqw;aspect-ratio:1;background:url(../assets/img/films/tunnel.svg) 0 0/100% 100%;transition:transform .6s var(--out)}
-.film.p-under .hole{left:49cqw;width:46cqw;top:-2cqw;height:61cqw;overflow:hidden;border-radius:0 0 23cqw 23cqw/0 0 23cqw 23cqw}
-.film.p-under .pic img{inset:auto auto -3cqw -3.4cqw;width:53cqw;height:auto;transition:transform .7s var(--out);transform:translateY(4.5%);transform-origin:50% 100%}
-.p-under .foot{top:0;width:52cqw}
-.p-under .ttl{padding:4.2cqw 0 0 3.4cqw;transition:transform .5s var(--out);transform-origin:0 50%}
-.p-under .mark{width:46cqw}
-.film.p-under .cr{padding:1.7cqw 0 0 3.8cqw;font-size:clamp(15px,3.1cqw,22px);justify-content:flex-start;gap:0 1.4em}
-.film.p-under.on .pic img{transform:scale(1.05)}
-.p-under.on .tunnel{animation:tunnel 9s linear infinite}
-@keyframes tunnel{to{transform:rotate(1turn)}}
-.p-under.on .ttl{transform:rotate(-2.5deg) scale(1.02)}
+/* Underground Methods: the real wall at L1 Gaming Cafe, under ultraviolet light */
+.p-under{--g:#0A0620;--fb:none;--cc:#FFF6E6}
+.film.p-under .l-under-man{inset:0 -8cqw auto auto;width:62cqw;height:auto;transform-origin:50% 100%;transition:transform .7s var(--out)}
+.film.p-under .dusk{inset:44% 0 0;background:linear-gradient(rgba(7,4,20,0),rgba(7,4,20,.9) 70%)}
+.p-under .ttl{padding-left:4cqw}
+.p-under .mark{width:50cqw;transition:transform .5s var(--out);transform-origin:0 100%}
+.film.p-under .cr{justify-content:flex-start;gap:0 1.4em;padding-top:.8em;padding-bottom:.6em}
+.p-under.on .l-wall-on{animation:tube 1.1s linear}
+@keyframes tube{0%,9%,22%,27%,48%{opacity:0}10%,21%,28%,47%{opacity:.75}30%{opacity:.1}49%,100%{opacity:1}}
+.film.p-under.on .l-under-man{transform:scale(1.06)}
+.p-under.on .mark{transform:scale(1.05)}
 
-/* Silent Storm: at rest, grey air and one flat line. Then the line turns into a storm */
-.p-storm{--g:#CBC7BB;--fb:none;--cc:#FFF6E6;--flat:polygon(0.0% 38%,4.2% 38%,8.3% 38%,12.5% 38%,16.7% 38%,20.8% 38%,25.0% 38%,29.2% 38%,33.3% 38%,37.5% 38%,41.7% 38%,45.8% 38%,50.0% 38%,54.2% 38%,58.3% 38%,62.5% 38%,66.7% 38%,70.8% 38%,75.0% 38%,79.2% 38%,83.3% 38%,87.5% 38%,91.7% 38%,95.8% 38%,100.0% 38%,100% 100%,0 100%);--wild:polygon(0.0% 39.1%,4.2% 30.0%,8.3% 39.6%,12.5% 22.0%,16.7% 40.8%,20.8% 11.0%,25.0% 42.4%,29.2% 6.0%,33.3% 41.3%,37.5% 21.0%,41.7% 39.6%,45.8% 29.0%,50.0% 39.1%,54.2% 30.0%,58.3% 39.6%,62.5% 29.0%,66.7% 39.6%,70.8% 30.0%,75.0% 39.6%,79.2% 25.0%,83.3% 41.3%,87.5% 8.0%,91.7% 43.0%,95.8% 18.0%,100.0% 39.1%,100% 100%,0 100%)}
-.p-storm .fog{inset:0;background:radial-gradient(circle at 60% 30%,#EFEBDF 0 31cqw,transparent 31.3cqw),linear-gradient(#B9B7AE,#D9D4C6)}
-.p-storm .gale{inset:0;background:url(../assets/img/films/gale.svg) 50% 0/cover;opacity:0;transition:opacity .35s}
-.p-storm.wait:not(.up) .gale{background-image:none}
-.film.p-storm .l-storm-fig{inset:-1cqh auto auto -2cqw;width:104cqw;height:auto;filter:grayscale(1) contrast(1.12) brightness(1.04);transition:filter .35s,transform .9s var(--out);transform-origin:60% 60%}
-.p-storm .rain{inset:-20%;background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,246,230,.3) 22px 23.5px,transparent 23.5px 41px);opacity:0;transition:opacity .3s}
-.p-storm .line{inset:34cqh 0 0;background:#D90F16;clip-path:var(--flat);transition:clip-path .45s cubic-bezier(.3,1.7,.4,1)}
-.p-storm .line.ink{top:35.6cqh;background:#17110F}
-.p-storm .ttl{padding:0 5cqw .4cqh}
-.p-storm .mark{width:100%;transition:transform .45s var(--out);transform-origin:50% 100%}
-.p-storm.on .gale{opacity:1;animation:strike .6s linear}
-@keyframes strike{0%{opacity:0}12%{opacity:1}34%{opacity:.25}56%,100%{opacity:1}}
-.p-storm.on .l-storm-fig{filter:saturate(1.7) contrast(1.08);transform:scale(1.06)}
-.p-storm.on .rain{opacity:1;animation:rain .7s linear infinite}
-@keyframes rain{to{transform:translate(-42.4px,0)}}
-.p-storm.on .line{clip-path:var(--wild)}
-.p-storm.on .mark{animation:rumble .5s linear;transform:scale(1.02)}
+/* Silent Storm: he stands still. Hover, and the whole platform rushes past him */
+.p-storm{--g:#0A0C10;--fb:none;--cc:#FFF6E6}
+.film.p-storm .l-storm-rush{opacity:0;transition:opacity .35s;transform-origin:83% 63%}
+.film.p-storm .l-storm-man{inset:auto 0 -1px;height:auto;transform-origin:50% 100%;transition:transform .9s var(--out)}
+.p-storm .foot{inset:0}
+.p-storm .foot::after{content:"";position:absolute;inset:78cqh 0 0;background:linear-gradient(rgba(10,12,16,0),rgba(10,12,16,.88) 75%)}
+.p-storm .ttl{padding:3.2cqh 0 0 10cqw}
+.p-storm .mark{width:80cqw}
+.film.p-storm .cr{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:.6em}
+.film.p-storm.on .l-storm-rush{opacity:1;animation:rush .42s linear infinite}
+@keyframes rush{from{transform:scale(1)}to{transform:scale(1.2)}}
+.film.p-storm.on .l-storm-man{transform:scale(1.035)}
+.p-storm.on .mark{animation:rumble .5s linear}
 @keyframes rumble{0%,100%{translate:0}20%{translate:-1.2cqw .5cqw}40%{translate:1.1cqw -.4cqw}60%{translate:-.7cqw .2cqw}80%{translate:.5cqw 0}}
 
-/* Montages: one painted face, and the rest of the film running under it */
-.p-montage{--g:#170F1A;--fb:#170F1A;--cc:#FFF6E6}
-.p-montage .l-montage{height:74%;object-position:44% 100%}
-.p-montage .strip-a{left:-4%;width:108%;bottom:12cqh;height:25%;background:url(../assets/img/films/strip.webp?v=7) 0 0/auto 100% repeat-x;transform:rotate(-2deg);animation:strip 30s linear infinite paused}
-.p-montage.wait:not(.up) .strip-a{background-image:none}
-.p-montage.on .strip-a{animation-play-state:running}
-@keyframes strip{to{background-position-x:-208cqh}}
-.p-montage .ttl{z-index:3;top:4cqh;left:0;right:auto;padding:.02em .3em .1em .24em;background:#FFB937;color:#DC0C0C;font:800 12.5cqw/1 var(--sk)}
-.p-montage .cr{padding-top:.7em}
+/* Montages: a turning billboard. Ten three-sided slats, caught half way between two pictures */
+.p-montage{--g:#0E0A1E;--fb:#170F1A;--cc:#FFF6E6}
+.film .slats{inset:0 0 auto;height:78cqh;perspective:170cqw}
+.film .slats i{left:calc(var(--i)*10cqw);top:0;width:10cqw;height:100%;transform-style:preserve-3d;--r:0deg;transform:translateZ(-2.887cqw) rotateY(var(--r));animation:slat 7.5s cubic-bezier(.5,0,.3,1) calc(var(--i)*70ms) infinite paused}
+.film .slats i:nth-child(7){--r:-52deg}.film .slats i:nth-child(n+8){--r:-120deg}
+.film .slats b{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(calc(var(--k)*120deg)) translateZ(2.887cqw);background:url(../assets/img/films/tri.webp) calc(var(--i)*-10cqw) calc(var(--k)*-78cqh)/100cqw 234cqh;background-image:image-set(url(../assets/img/films/tri.avif) type("image/avif"),url(../assets/img/films/tri.webp) type("image/webp"))}
+.p-montage.wait:not(.up) .slats b{background-image:none}
+.p-montage.on .slats i{animation-play-state:running}
+@keyframes slat{0%{transform:translateZ(-2.887cqw) rotateY(var(--r))}10%,33%{transform:translateZ(-2.887cqw) rotateY(-120deg)}43%,64%{transform:translateZ(-2.887cqw) rotateY(-240deg)}74%,92%{transform:translateZ(-2.887cqw) rotateY(-360deg)}100%{transform:translateZ(-2.887cqw) rotateY(calc(var(--r) - 360deg))}}
+.p-montage .foot{height:22.2cqh;display:flex;align-items:center;justify-content:space-between;border-top:1cqw solid #FFB937}
+.p-montage .ttl{padding:.1em 0 0 3.4cqw;font:800 11.4cqw/1 var(--sk);color:#FFB937}
+.film.p-montage .cr{padding:.2em 3.4cqw 0 0;max-width:9em;text-align:right;justify-content:flex-end;text-wrap:balance}
 
 /* Poova Pola: a single sleeve with flowers in the corners */
 .p-poova{--g:#D92F6E;--fb:none;--cc:#FFF6E6;--cb:#D92F6E}
@@ -401,8 +394,7 @@ dialog :focus-visible{outline-color:var(--turmeric)}
   .strip{font-size:15px;display:block}.strip b,.strip span{display:block}
   .stencil{max-width:100%}.stencil span{font-size:23px}.stencil span+span{font-size:40px}
   .space{margin:0;padding:30px 14px;font-size:36px}.space span{max-width:none}
-  .p-split .neg::after,.p-split .pos::after{inset:38cqh 0 auto;height:46cqh;background-size:100% 100%}.p-split .mark{--w:62cqw}.p-split .cr{line-height:1.05}.p-split .ttl{margin-bottom:-2cqh}
-  .egg{left:calc(var(--at) + 947.4px*(.555 - .84));bottom:142px;width:92px}
+  .film.p-split .cr{flex-direction:column;align-items:flex-end;text-align:right}
   .notice dl div{grid-template-columns:1fr}
   .ticket{grid-template-columns:1fr}.tk-main{padding:28px 26px}.tk-stub{padding:24px 26px 30px;border-left:0;border-top:3px dashed var(--ink)}
   .go .cta{width:100%;justify-content:center}
