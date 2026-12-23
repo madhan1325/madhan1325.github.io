@@ -13,6 +13,9 @@
      still   image in assets/, or yt: a YouTube id to use that video's thumbnail
      inks    dark to light, the colours the still is printed in
      lines   the title, one entry per line
+   A film poster with "layers" is built from artwork in assets/img/films, back to front.
+   A name that starts with a dot is a shape drawn in css/site.css.
+     over    true = the title sits on the artwork instead of above the credit line
    A bill (no "art") shows a cover exactly as you made it.
 
    clip  short silent loop that plays on hover.
@@ -23,20 +26,20 @@ window.WALL = [
   {
     id: 'films', title: 'Films and music', prop: 'projector', at: [1, 1, 8, 4], rows: 26,
     items: [
-      { id: 'split', art: true, at: [9, 1, 7, 10], tilt: -.6, yt: 'AlZs3LU30IM', list: 'PLc5baTa0m9c8fi4nf8kYr3dpCZzYCcfx6',
-        inks: ['#0d0714', '#7c0a35', '#ff2f4e', '#ffc9b8'], lines: ['Split'], kind: 'Web series', by: 'Outbox Studios' },
+      { id: 'split', art: true, at: [9, 1, 7, 12], tilt: -.6, yt: 'AlZs3LU30IM', list: 'PLc5baTa0m9c8fi4nf8kYr3dpCZzYCcfx6',
+        layers: ['split-b', 'split-a', '.cutline'], lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
       { id: 'd50', art: true, at: [16, 1, 9, 12], tilt: .8, wide: true, yt: '4NvPfahWTLQ',
-        inks: ['#3a0410', '#d3180f', '#ff8a00', '#ffd83a'], lines: ['D50'], kind: 'Dhanush mashup', by: 'Red Box' },
-      { id: 'storm', art: true, at: [1, 5, 8, 12], tilt: -1.1, wide: true, yt: 'ltdwPz6Q2S4',
-        inks: ['#0a1038', '#17409a', '#28b4d8', '#f2fbff'], lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
-      { id: 'under', art: true, at: [9, 11, 7, 6], tilt: .9, wide: true, yt: 'fJf0jXhr3oo',
-        inks: ['#10220d', '#0f7a45', '#a7dd1e', '#f6ffd0'], lines: ['Underground', 'Methods'], kind: 'Vlog with L1 Gaming Café', by: 'Red Box' },
-      { id: 'montage', art: true, at: [1, 17, 9, 10], tilt: .7, wide: true, still: 'img/montage.webp', clip: 'clips/montage.mp4', sound: 'clips/montage-sound.mp4',
-        inks: ['#14040a', '#b50f1f', '#ff5a2a', '#fff0da'], lines: ['Montages'], kind: 'Portraits and places' },
-      { id: 'poova', art: true, at: [10, 17, 7, 10], tilt: -1.3, still: 'img/poova.webp', clip: 'clips/poova.mp4', sound: 'clips/poova-sound.mp4',
-        inks: ['#2c0a4a', '#d4137d', '#ff7fb0', '#fff3c4'], lines: ['Poova', 'Pola'], kind: 'Lyrical video' },
-      { id: 'wedding', art: true, at: [17, 13, 8, 14], tilt: .5, wide: true, still: 'img/wedding.webp', clip: 'clips/wedding.mp4', sound: 'clips/wedding-sound.mp4',
-        inks: ['#3b0a3f', '#c2185b', '#ff9f1c', '#fff4d6'], lines: ['Wedding', 'Montage'], kind: 'Wedding film' }
+        layers: ['.rays', '.big', 'd50'], lines: ['D50'], kind: 'Dhanush mashup', by: 'Red Box' },
+      { id: 'storm', art: true, at: [1, 5, 8, 10], tilt: -1, wide: true, yt: 'ltdwPz6Q2S4',
+        layers: ['storm', '.rain', '.bolt'], over: true, lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
+      { id: 'under', art: true, at: [1, 15, 8, 12], tilt: .7, yt: 'fJf0jXhr3oo',
+        layers: ['.rings', 'under'], lines: ['Underground', 'Methods'], kind: 'Vlog with L1 Gaming Café', by: 'Red Box' },
+      { id: 'montage', art: true, at: [9, 13, 8, 6], tilt: .6, wide: true, clip: 'clips/montage.mp4', sound: 'clips/montage-sound.mp4',
+        layers: ['.strip-a', '.strip-b'], over: true, lines: ['Montages'], kind: 'Portraits and places' },
+      { id: 'poova', art: true, at: [9, 19, 8, 8], tilt: -.9, wide: true, clip: 'clips/poova.mp4', sound: 'clips/poova-sound.mp4',
+        layers: ['poova', '.bloom', '.bloom two'], lines: ['Poova Pola'], kind: 'Lyrical video' },
+      { id: 'wedding', art: true, at: [17, 13, 8, 14], tilt: .5, wide: true, clip: 'clips/wedding.mp4', sound: 'clips/wedding-sound.mp4',
+        layers: ['wedding', '.garland'], lines: ['Wedding', 'Montage'], kind: 'Wedding film' }
     ]
   },
   {

@@ -24,13 +24,20 @@
     var name = p.title || p.lines.join(' ').replace(' .', '.');
     p.name = name;
     var act = p.yt || p.sound ? 'Play' : p.large ? 'View' : 'Watch on Instagram';
-    var cls = 'po ' + (p.art ? 'art p-' + p.id : 'billp') + (p.wide ? ' wide' : '');
+    var cls = 'po ' + (p.art ? 'art ' + (p.layers ? 'film ' : '') + 'p-' + p.id : 'billp') + (p.wide ? ' wide' : '');
     var open = p.url
       ? '<a class="' + cls + '" href="' + p.url + '" target="_blank" rel="noopener"'
       : '<button type="button" class="' + cls + '"';
     var out = open + ' data-id="' + p.id + '" style="' + place(p.at) + ';--t:' + (p.tilt || 0) + 'deg" aria-label="' +
       esc(act + ': ' + name + (p.kind ? ', ' + p.kind : '') + (p.by ? ', ' + p.by : '')) + '"><span class="pp">';
-    if (p.art) {
+    if (p.layers) {
+      var ttl = '<span class="ttl">' + p.lines.map(function (l) { return '<b data-t="' + esc(l) + '">' + esc(l) + '</b>'; }).join(' ') + '</span>';
+      out += '<span class="pic">' + p.layers.map(function (l) {
+        return l.charAt(0) === '.' ? '<i class="' + l.slice(1) + '"></i>'
+          : '<img class="l-' + l + '" src="assets/img/films/' + l + '.webp" alt="" loading="lazy" decoding="async">';
+      }).join('') + '</span>' + (p.over ? ttl : '') +
+        '<span class="foot">' + (p.over ? '' : ttl) + '<span class="cr"><span>' + esc(p.kind) + '</span>' + (p.by ? '<span>' + esc(p.by) + '</span>' : '') + '</span></span>';
+    } else if (p.art) {
       filters += ink(p.id, p.inks);
       var src = p.still ? 'assets/' + p.still : 'https://img.youtube.com/vi/' + p.yt + '/maxresdefault.jpg';
       out += '<span class="pic"><img class="ink" style="filter:url(#ink-' + p.id + ')" src="' + src + '" alt="" loading="lazy" decoding="async">' +
@@ -128,10 +135,10 @@
     dlg.showModal(); document.documentElement.classList.add('lock');
   }
   function film(src, text, loop) {
-    show('<video controls playsinline' + (loop ? ' loop' : ' poster="assets/img/reel-poster.webp"') + ' src="' + src + '"></video>', text);
+    show('<video controls playsinline' + (loop ? ' loop' : ' poster="assets/img/reel-poster.webp?v=6"') + ' src="' + src + '"></video>', text);
     var r = $('video', stage).play(); if (r) r.catch(function () {});
   }
-  $$('[data-reel]').forEach(function (b) { b.addEventListener('click', function () { film('assets/video/showreel.mp4', 'Showreel, 55 seconds'); }); });
+  $$('[data-reel]').forEach(function (b) { b.addEventListener('click', function () { film('assets/video/showreel.mp4?v=6', 'Showreel, 49 seconds'); }); });
   $('#wall').addEventListener('click', function (e) {
     var b = e.target.closest('button.po'); if (!b) return;
     var p = byId[b.dataset.id], text = p.name + (p.kind ? ', ' + p.kind : '') + (p.by ? ', ' + p.by : '');
