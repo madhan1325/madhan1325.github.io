@@ -35,11 +35,11 @@
     var out = open + ' data-id="' + p.id + '" style="' + place(p.at) + ';--t:' + (p.tilt || 0) + 'deg" aria-label="' +
       esc(act + ': ' + name + (p.kind ? ', ' + p.kind : '') + (p.by ? ', ' + p.by : '')) + '"><span class="pp">';
     if (p.layers) {
-      var ttl = '<span class="ttl">' + (p.mark ? '<img class="mark" src="assets/img/films/' + p.mark + '.svg" alt="">'
+      var ttl = '<span class="ttl">' + (p.cut ? '<i class="mark" style="display:block"></i>' : p.mark ? '<img class="mark" src="assets/img/films/' + p.mark + '.svg" alt="">'
         : p.lines.map(function (l) { return '<b data-t="' + esc(l) + '">' + esc(l) + '</b>'; }).join(' ')) + '</span>';
       out += '<span class="pic">' + p.layers.map(function (l) {
-        return l.charAt(0) === '.' ? '<i class="' + l.slice(1) + '"></i>'
-          : img('img/films/' + l, 'class="l-' + l + '" alt=""');
+        var n = l.split('>'), pic = n.pop(), still = pic && pic.charAt(0) !== '.' ? img('img/films/' + pic, 'class="l-' + pic + '" alt=""') : '';
+        return n.length || !still ? '<i class="' + (n[0] || pic).slice(1) + '">' + still + '</i>' : still;
       }).join('') + '</span>' + (p.over ? ttl : '') +
         '<span class="foot">' + (p.over ? '' : ttl) + '<span class="cr"><span>' + esc(p.kind) + '</span>' + (p.by ? '<span>' + esc(p.by) + '</span>' : '') + '</span></span>';
     } else if (p.art) {
@@ -56,10 +56,13 @@
     return out + '</span></' + (p.url ? 'a' : 'button') + '>';
   }
 
+  /* a small tribute on the cinema roof */
+  var EGG = '<button class="egg" type="button" aria-label="Thalapathy Vijay, a tribute"><b lang="ta">தளபதி!</b><span>' + img('img/vijay', 'width="614" height="644" alt=""') + '</span></button>';
+
   $('#wall').innerHTML = WALL.map(function (s) {
     return '<section class="patch" id="' + s.id + '" aria-labelledby="h-' + s.id + '">' +
       '<div class="scene"><h3 class="sign" id="h-' + s.id + '">' + esc(s.title) + '</h3>' +
-      '<img src="' + BLANK + '" data-src="assets/art/' + s.id + '.svg" alt="" width="2400" height="760"></div><div class="grid">' +
+      '<img src="' + BLANK + '" data-src="assets/art/' + s.id + '.svg" alt="" width="2400" height="760">' + (s.id === 'films' ? EGG : '') + '</div><div class="grid">' +
       (s.prop ? '<span class="prop prop-' + s.prop + '" style="' + place(s.at) + '" aria-hidden="true"><img src="assets/art/' + s.prop + '.svg?v=7" alt="" loading="lazy"></span>' : '') +
       s.items.map(poster).join('') +
       (s.stencil ? '<p class="stencil" style="' + place(s.stencil) + '"><span lang="ta">சுவரொட்டி ஒட்டாதீர்கள்</span><span>Stick no bills</span></p>' : '') +
@@ -151,7 +154,7 @@
     $$('.po').forEach(function (el) { el.classList.add('wait'); paste.observe(el); });
   }
 
-  /* ---- hero: the ink plates sit slightly out of register and follow the pointer ---- */
+  /* ---- hero: the portrait and its panel drift apart a little as the pointer moves ---- */
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('printed'); }); });
   if (hover && !reduce) {
     var me = $('#me'), hero = $('.hero'), tx = 0, ty = 0, x = 0, y = 0, raf = 0;
@@ -164,6 +167,24 @@
     hero.addEventListener('pointermove', function (e) { aim(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
     hero.addEventListener('pointerleave', function () { aim(0, 0); });
   }
+
+  /* ---- a click throws a few stars, the standee throws many ---- */
+  var INKS = ['#FFB937', '#D92F6E', '#1E8584', '#F0654A', '#FFF4DC'];
+  function pop(x, y, n, far) {
+    for (var i = 0; i < n; i++) (function (i) {
+      var s = document.createElement('i'), a = i / n * 6.283 + Math.random() * .6, d = far * (.55 + Math.random() * .6);
+      s.className = 'pop' + (i % 3 === 2 ? ' dot' : ''); s.style.setProperty('--c', INKS[i % INKS.length]); document.body.appendChild(s);
+      var at = function (k, drop, z) { return 'translate(' + (x + Math.cos(a) * d * k) + 'px,' + (y + Math.sin(a) * d * k + drop) + 'px) rotate(' + (k * 260) + 'deg) scale(' + z + ')'; };
+      s.animate([{ transform: at(0, 0, .3) }, { transform: at(.8, 0, 1), offset: .45 }, { transform: at(1, far * .5, 0) }], { duration: 520 + far * 2.4 + Math.random() * 200, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = function () { s.remove(); };
+    })(i);
+  }
+  if (hover && !reduce) document.addEventListener('pointerdown', function (e) { if (e.button === 0 && !e.target.closest('dialog,.egg,input,textarea')) pop(e.clientX, e.clientY, 7, 46); }, { passive: true });
+  var egg = $('.egg'), bye;
+  egg.addEventListener('click', function () {
+    var r = egg.getBoundingClientRect();
+    egg.classList.add('hi'); clearTimeout(bye); bye = setTimeout(function () { egg.classList.remove('hi'); }, 2600);
+    if (!reduce) pop(r.left + r.width / 2, r.top + r.height * .4, 26, Math.min(230, innerWidth * .4));
+  });
 
   /* ---- player ---- */
   var dlg = $('#player'), stage = $('#stage'), cap = $('#cap'), more = $('#more');
