@@ -20,6 +20,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:12px 18px}
 .skip:focus{top:8px}
 
+/* ---- cursors: a pink arrow with a star, a bangled hand on links, a play sticker on films ---- */
+@media(hover:hover) and (pointer:fine){
+  html{cursor:url(../assets/cur/arrow.png) 4 3,auto;cursor:image-set(url(../assets/cur/arrow.png) 1x,url(../assets/cur/arrow@2x.png) 2x) 4 3,auto}
+  a,button,fieldset label,fieldset input{cursor:url(../assets/cur/hand.png) 16 3,pointer;cursor:image-set(url(../assets/cur/hand.png) 1x,url(../assets/cur/hand@2x.png) 2x) 16 3,pointer}
+  .art,[data-reel],.egg{cursor:url(../assets/cur/play.png) 24 24,pointer;cursor:image-set(url(../assets/cur/play.png) 1x,url(../assets/cur/play@2x.png) 2x) 24 24,pointer}
+  .fd input,.fd textarea{cursor:text}
+}
+.pop{position:fixed;z-index:80;left:0;top:0;width:18px;height:18px;margin:-9px;pointer-events:none;background:var(--c);clip-path:polygon(50% 0,63% 34%,98% 35%,70% 57%,80% 91%,50% 71%,20% 91%,30% 57%,2% 35%,37% 34%)}
+.pop.dot{border-radius:50%;clip-path:none;scale:.6}
+
 /* ---- the marquee: bulbs along its edge light up as you move down the page ---- */
 .bar{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--m) 14px;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--cream);font-weight:700;font-size:18px}
 .bar::before,.bar::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:radial-gradient(circle,#6A58A8 0 3px,transparent 3.7px) 50% 0/20px 13px repeat-x}
@@ -35,22 +45,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .bar :focus-visible{outline-color:#fff}
 @media(hover:hover){.bar div a:not(.stub):hover,.under:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.bar .stub:hover{transform:rotate(-3deg) scale(1.05)}}
 
-/* ---- hero: one sun, one portrait, and open space for the words ---- */
+/* ---- hero: one orange panel, one portrait, and open space for the words ---- */
 .hero{padding-top:calc(var(--bar) + env(safe-area-inset-top,0px))}
 .sheet{position:relative;height:calc(100svh - var(--bar));min-height:540px;max-height:1200px;overflow:hidden;background:#FFE8C6;border-bottom:10px solid var(--ink);container-type:size;isolation:isolate}
-.sun{position:absolute;z-index:-2;left:74cqw;top:50cqh;width:min(80cqh,46cqw);aspect-ratio:1;border-radius:50%;background:var(--coral);transform:translate(-50%,-50%);transition:transform 1s var(--out)}
-.js:not(.printed) .sun{transform:translate(-50%,-14%)}
 .skyline{position:absolute;z-index:-1;inset:auto 0 0;height:24cqh;background:url(../assets/art/skyline.svg) 0 100%/auto 100% repeat-x}
 picture{display:contents}
-.me{--x:0;--y:0;position:absolute;left:75cqw;top:6cqh;height:max(116cqh,60cqw);aspect-ratio:2/3;transform:translateX(-50%)}
-.me img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s,translate .7s var(--out)}
-.me picture:nth-child(1) img{transform:translate(calc(var(--x)*3px),calc(var(--y)*2px))}
-.me picture:nth-child(2) img{transform:translate(calc(var(--x)*-6px),calc(var(--y)*-4px));transition-delay:.12s}
-.me picture:nth-child(3) img{transform:translate(calc(var(--x)*4px),calc(var(--y)*3px));transition-delay:.3s}
-.js:not(.printed) .me img{opacity:0}
-.js:not(.printed) .me picture:nth-child(1) img{translate:0 30px}
-.js:not(.printed) .me picture:nth-child(2) img{translate:-46px 0}
-.js:not(.printed) .me picture:nth-child(3) img{translate:46px 12px}
+.me{--x:0;--y:0;position:absolute;left:76cqw;bottom:0;height:min(98cqh,58cqw);aspect-ratio:1122/1402;transform:translateX(-50%)}
+.me i{position:absolute;left:16.93%;top:5.85%;width:66.6%;height:88.5%;background:#F77718;transform:translate(calc(var(--x)*-7px),calc(var(--y)*-5px));transform-origin:50% 100%;transition:scale .7s var(--out)}
+.me img{position:absolute;inset:0;width:100%;height:101%;transform:translate(calc(var(--x)*6px),calc(var(--y)*2px + 2px));transition:opacity .3s .2s,translate .8s var(--out) .2s}
+.js:not(.printed) .me i{scale:1 0}
+.js:not(.printed) .me img{opacity:0;translate:0 9%}
 .intro{position:absolute;z-index:2;left:var(--m);top:0;bottom:20cqh;width:50cqw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .tamil{font-weight:700;font-size:min(3.5cqw,6.4cqh);line-height:1.3;color:var(--red)}
 .name{font:800 min(11.2cqw,21cqh)/.88 var(--sk);color:var(--rani);margin-left:-.03em}
@@ -125,6 +129,13 @@ picture{display:contents}
 /* phones crop the drawing, so the layers use the same crop */
 @media(max-width:760px){.live-art{width:auto;height:300px;left:var(--at,50%);transform:translateX(calc(var(--at,50%)*-1))}}
 /*END SCENES*/
+/* a fan standee looks over the cinema roof: Thalapathy Vijay. Touch him and he stands up */
+.egg{position:absolute;z-index:1;left:55.5%;bottom:47.6%;width:9.7%;aspect-ratio:1/1.02}
+.egg span{position:absolute;inset:-30% -12% 0;overflow:hidden}
+.egg img{position:absolute;left:9.7%;bottom:0;width:80.6%;height:auto;transform:translateY(22%) rotate(-2deg);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.egg b{position:absolute;z-index:1;left:84%;top:-14%;padding:.32em .7em .12em;border-radius:1.2em 1.2em 1.2em .2em;background:var(--rani);color:var(--cream);font:700 clamp(17px,1.7vw,30px)/1.3 var(--f);white-space:nowrap;scale:0;rotate:5deg;transform-origin:0 100%;transition:scale .3s cubic-bezier(.3,1.7,.4,1)}
+.egg:hover img,.egg:focus-visible img,.egg.hi img{transform:none}
+.egg:hover b,.egg:focus-visible b,.egg.hi b{scale:1}
 /* drawn things standing between the posters */
 .prop{position:relative;pointer-events:none;min-width:0}
 .prop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
@@ -182,18 +193,25 @@ picture{display:contents}
 .film .cr{position:relative;left:auto;right:auto;bottom:auto;padding:.55em 4.5cqw .4em;background:var(--cb,transparent);color:var(--cc);font-size:clamp(15px,4.1cqw,21px);gap:0 1em}
 .film .pic video.live{z-index:2}
 
-/* Split: both men in one frame, the title cut between them */
-.p-split{--g:#0B0A10;--fb:none;--cc:#FFF6E6}
-.p-split .pic{inset:0 0 19cqh}
-.p-split .pic::after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(transparent,#0B0A10)}
-.film .l-split{transition:transform 1.2s var(--out);transform-origin:60% 40%}
-.p-split.on .l-split{transform:scale(1.06)}
-/* the title is the film's own lettering, traced from its title card */
-.p-split .ttl{padding-bottom:2cqh}
-.p-split .mark{width:50cqw;margin:0 auto;transition:transform .7s var(--out);transform-origin:50% 100%}
-.p-split.on .mark{transform:scale(1.07)}
+/* Split: one man cut down the middle. His negative on paper, and the night he is really in.
+   The line runs through the title and the credits as well */
+.p-split{--g:#0D0C16;--fb:none;--cc:#FFF6E6}
+.p-split .neg,.p-split .pos{top:-5cqh;bottom:-5cqh;width:50%;overflow:hidden;transition:transform .7s var(--out)}
+.p-split .neg{left:0;background:#FFF4DC}.p-split .pos{right:0;background:#0D0C16}
+.film.p-split .pic img{inset:5cqh auto auto 0;width:100%;height:78cqh;object-fit:cover;object-position:100% 0}
+.film.p-split .pic .l-split-r{object-position:0 0}
+.p-split .neg::after,.p-split .pos::after{content:"";position:absolute;inset:55cqh 0 auto;height:29cqh;background:linear-gradient(rgba(255,244,220,0),#FFF4DC 72%)}
+.p-split .pos::after{background:linear-gradient(rgba(13,12,22,0),#0D0C16 72%)}
+.p-split.on .neg{transform:translateY(-3.4cqh)}.p-split.on .pos{transform:translateY(3.4cqh)}
+.film.p-split .pic video.live{inset:0 0 auto 50%;width:50%;height:72cqh;object-position:86% 50%;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+/* the film's own lettering, traced from its title card, changes ink where it crosses the line */
+.p-split .ttl{padding-bottom:1cqh}
+.p-split .mark{--w:58cqw;width:var(--w);aspect-ratio:1580/1512;margin-left:calc(50cqw - var(--w)*.625);background:linear-gradient(90deg,#1A0A12 62.5%,#FFF6E6 0);-webkit-mask:url(../assets/img/films/t-split.svg) 0 0/100% 100%;mask:url(../assets/img/films/t-split.svg) 0 0/100% 100%}
+.p-split .cr{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:.2em 0 .5em}
+.p-split .cr span{padding:0 4cqw}
+.p-split .cr span:first-child{color:#1A0A12}
 
-/* D50 and Underground Methods: the original artwork, with the lead lifted off it */
+/* D50: the original artwork, with the lead lifted off it */
 .film.own{--g:#170F1A;--fb:#170F1A;--cc:#FFF6E6;--bar-h:clamp(40px,3.6vw,64px)}
 .film.own .pic{inset:0 0 var(--bar-h)}
 .film.own .pic img{object-position:50% 40%;transition:transform .7s var(--out)}
@@ -210,21 +228,40 @@ picture{display:contents}
 .film.p-doocti{--g:#071A33;--fb:#071A33}
 .film.p-doocti .pic img{object-position:50% 50%}
 .p-doocti.on .l-doocti{transform:scale(1.03)}
-.p-under{--tc:#5BF58A}
-.film .l-under{transform-origin:66% 100%}
-.p-under.on .l-under-bg{transform:scale(1.04)}
-.p-under.on .l-under{transform:scale(1.1)}
 
-/* Silent Storm: the capitals and red S of the film's own poster */
-.p-storm{--g:#17110F;--fb:none;--cc:#FFF6E6}
-.p-storm .pic::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(transparent,rgba(23,15,26,.94) 74%)}
-.film .l-storm{object-position:50% 0;transition:transform 1.2s var(--out);transform-origin:55% 30%}
-.p-storm.on .l-storm{transform:scale(1.05)}
-.p-storm .rain{z-index:1;inset:-20% -20% -20%;background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,246,230,.26) 22px 23.5px,transparent 23.5px 41px);opacity:0;transition:opacity .3s}
+/* Underground Methods: he climbs out of a tunnel */
+.p-under{--g:#3DDC7C;--fb:none;--cc:#0B1510}
+.film.p-under .tunnel{left:47cqw;top:11cqw;width:50cqw;aspect-ratio:1;background:url(../assets/img/films/tunnel.svg) 0 0/100% 100%;transition:transform .6s var(--out)}
+.film.p-under .hole{left:49cqw;width:46cqw;top:-2cqw;height:61cqw;overflow:hidden;border-radius:0 0 23cqw 23cqw/0 0 23cqw 23cqw}
+.film.p-under .pic img{inset:auto auto -3cqw -3.4cqw;width:53cqw;height:auto;transition:transform .7s var(--out);transform:translateY(4.5%);transform-origin:50% 100%}
+.p-under .foot{top:0;width:52cqw}
+.p-under .ttl{padding:4.2cqw 0 0 3.4cqw;transition:transform .5s var(--out);transform-origin:0 50%}
+.p-under .mark{width:46cqw}
+.film.p-under .cr{padding:1.7cqw 0 0 3.8cqw;font-size:clamp(15px,3.1cqw,22px);justify-content:flex-start;gap:0 1.4em}
+.film.p-under.on .pic img{transform:scale(1.05)}
+.p-under.on .tunnel{animation:tunnel 9s linear infinite}
+@keyframes tunnel{to{transform:rotate(1turn)}}
+.p-under.on .ttl{transform:rotate(-2.5deg) scale(1.02)}
+
+/* Silent Storm: at rest, grey air and one flat line. Then the line turns into a storm */
+.p-storm{--g:#CBC7BB;--fb:none;--cc:#FFF6E6;--flat:polygon(0.0% 38%,4.2% 38%,8.3% 38%,12.5% 38%,16.7% 38%,20.8% 38%,25.0% 38%,29.2% 38%,33.3% 38%,37.5% 38%,41.7% 38%,45.8% 38%,50.0% 38%,54.2% 38%,58.3% 38%,62.5% 38%,66.7% 38%,70.8% 38%,75.0% 38%,79.2% 38%,83.3% 38%,87.5% 38%,91.7% 38%,95.8% 38%,100.0% 38%,100% 100%,0 100%);--wild:polygon(0.0% 39.1%,4.2% 30.0%,8.3% 39.6%,12.5% 22.0%,16.7% 40.8%,20.8% 11.0%,25.0% 42.4%,29.2% 6.0%,33.3% 41.3%,37.5% 21.0%,41.7% 39.6%,45.8% 29.0%,50.0% 39.1%,54.2% 30.0%,58.3% 39.6%,62.5% 29.0%,66.7% 39.6%,70.8% 30.0%,75.0% 39.6%,79.2% 25.0%,83.3% 41.3%,87.5% 8.0%,91.7% 43.0%,95.8% 18.0%,100.0% 39.1%,100% 100%,0 100%)}
+.p-storm .fog{inset:0;background:radial-gradient(circle at 60% 30%,#EFEBDF 0 31cqw,transparent 31.3cqw),linear-gradient(#B9B7AE,#D9D4C6)}
+.p-storm .gale{inset:0;background:url(../assets/img/films/gale.svg) 50% 0/cover;opacity:0;transition:opacity .35s}
+.p-storm.wait:not(.up) .gale{background-image:none}
+.film.p-storm .l-storm-fig{inset:-1cqh auto auto -2cqw;width:104cqw;height:auto;filter:grayscale(1) contrast(1.12) brightness(1.04);transition:filter .35s,transform .9s var(--out);transform-origin:60% 60%}
+.p-storm .rain{inset:-20%;background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,246,230,.3) 22px 23.5px,transparent 23.5px 41px);opacity:0;transition:opacity .3s}
+.p-storm .line{inset:34cqh 0 0;background:#D90F16;clip-path:var(--flat);transition:clip-path .45s cubic-bezier(.3,1.7,.4,1)}
+.p-storm .line.ink{top:35.6cqh;background:#17110F}
+.p-storm .ttl{padding:0 5cqw .4cqh}
+.p-storm .mark{width:100%;transition:transform .45s var(--out);transform-origin:50% 100%}
+.p-storm.on .gale{opacity:1;animation:strike .6s linear}
+@keyframes strike{0%{opacity:0}12%{opacity:1}34%{opacity:.25}56%,100%{opacity:1}}
+.p-storm.on .l-storm-fig{filter:saturate(1.7) contrast(1.08);transform:scale(1.06)}
 .p-storm.on .rain{opacity:1;animation:rain .7s linear infinite}
 @keyframes rain{to{transform:translate(-42.4px,0)}}
-.p-storm .ttl{padding:0 5cqw .5cqh}
-.p-storm .mark{width:100%;filter:drop-shadow(.7cqw .5cqw 0 #8E0A10)}
+.p-storm.on .line{clip-path:var(--wild)}
+.p-storm.on .mark{animation:rumble .5s linear;transform:scale(1.02)}
+@keyframes rumble{0%,100%{translate:0}20%{translate:-1.2cqw .5cqw}40%{translate:1.1cqw -.4cqw}60%{translate:-.7cqw .2cqw}80%{translate:.5cqw 0}}
 
 /* Montages: one painted face, and the rest of the film running under it */
 .p-montage{--g:#170F1A;--fb:#170F1A;--cc:#FFF6E6}
@@ -338,9 +375,7 @@ dialog :focus-visible{outline-color:var(--turmeric)}
   .tamil{font-size:min(7.4cqw,4.4cqh)}
   .name{font-size:min(22.5cqw,13cqh)}
   .lead{margin:2.8cqh 0 2.4cqh;font-size:clamp(19px,min(5.2cqw,2.9cqh),32px)}
-  .sun{left:60cqw;top:auto;bottom:-6cqh;width:min(100cqw,56cqh);transform:translate(-50%,0)}
-  .js:not(.printed) .sun{transform:translate(-50%,30%)}
-  .me{left:60cqw;top:auto;bottom:-29cqh;height:80cqh}
+  .me{left:55cqw;height:min(56cqh,132cqw)}
   .skyline{height:15cqh;z-index:-3}
 }
 @media(max-width:760px){
@@ -362,10 +397,12 @@ dialog :focus-visible{outline-color:var(--turmeric)}
   .po{aspect-ratio:2/3;--t:0deg}
   .billp{aspect-ratio:9/17.5}
   #design .billp{aspect-ratio:4/6.75}
-  .wide{aspect-ratio:4/5}.film.own{aspect-ratio:16/10.4}.p-montage{aspect-ratio:4/3}.film.p-doocti{aspect-ratio:9/17.5}.p-chatops{aspect-ratio:1}
+  .wide{aspect-ratio:4/5}.film.own,.film.p-under{aspect-ratio:16/10.4}.p-montage{aspect-ratio:4/3}.film.p-doocti{aspect-ratio:9/17.5}.p-chatops{aspect-ratio:1}
   .strip{font-size:15px;display:block}.strip b,.strip span{display:block}
   .stencil{max-width:100%}.stencil span{font-size:23px}.stencil span+span{font-size:40px}
   .space{margin:0;padding:30px 14px;font-size:36px}.space span{max-width:none}
+  .p-split .neg::after,.p-split .pos::after{inset:38cqh 0 auto;height:46cqh;background-size:100% 100%}.p-split .mark{--w:62cqw}.p-split .cr{line-height:1.05}.p-split .ttl{margin-bottom:-2cqh}
+  .egg{left:calc(var(--at) + 947.4px*(.555 - .84));bottom:142px;width:92px}
   .notice dl div{grid-template-columns:1fr}
   .ticket{grid-template-columns:1fr}.tk-main{padding:28px 26px}.tk-stub{padding:24px 26px 30px;border-left:0;border-top:3px dashed var(--ink)}
   .go .cta{width:100%;justify-content:center}
