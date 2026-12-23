@@ -15,6 +15,7 @@
      lines   the title, one entry per line
    A film poster with "layers" is built from artwork in assets/img/films, back to front.
    A name that starts with a dot is a shape drawn in css/site.css, and .shape>picture puts a picture inside it.
+   '.slats' is a turning billboard with the three pictures in tri.webp, stacked top to bottom.
      mark    a drawn title from assets/img/films, used instead of the typed one
      cut     true = the drawn title is coloured by css/site.css
      over    true = the title sits on the artwork instead of above the credit line
@@ -32,15 +33,15 @@ window.WALL = [
       { id: 'd50', art: true, own: true, at: [9, 1, 16, 10], tilt: .5, wide: true, yt: '4NvPfahWTLQ',
         layers: ['d50-bg', 'd50'], lines: ['D50'], kind: 'Dhanush mashup', by: 'Red Box' },
       { id: 'storm', art: true, at: [1, 5, 8, 10], tilt: -1, wide: true, yt: 'ltdwPz6Q2S4',
-        layers: ['.fog', '.gale', 'storm-fig', '.rain', '.line', '.line ink'], mark: 't-storm', lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
+        layers: ['storm-hall', 'storm-rush', 'storm-man'], mark: 't-storm', lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
       { id: 'split', art: true, at: [9, 11, 8, 11], tilt: -.6, yt: 'AlZs3LU30IM', list: 'PLc5baTa0m9c8fi4nf8kYr3dpCZzYCcfx6', clip: 'clips/split.mp4',
-        layers: ['.neg>split-l', '.pos>split-r'], mark: 't-split', cut: true, lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
+        layers: ['.rip>rip-a', '.rip two>rip-b'], mark: 't-split', cut: true, lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
       { id: 'poova', art: true, at: [1, 15, 8, 7], tilt: .8, clip: 'clips/poova.mp4', sound: 'clips/poova-sound.mp4',
         layers: ['poova', '.bloom', '.bloom two'], lines: ['Poova Pola'], kind: 'Lyrical video' },
-      { id: 'montage', art: true, at: [17, 11, 8, 6], tilt: .7, wide: true, clip: 'clips/montage.mp4?v=7', sound: 'clips/montage-sound.mp4',
-        layers: ['montage', '.strip-a'], over: true, lines: ['Montages'], kind: 'Portraits and places' },
+      { id: 'montage', art: true, at: [17, 11, 8, 6], tilt: .7, wide: true, sound: 'clips/montage-sound.mp4',
+        layers: ['.slats'], lines: ['Montages'], kind: 'Portraits and places' },
       { id: 'under', art: true, at: [17, 17, 8, 5], tilt: -.6, wide: true, yt: 'fJf0jXhr3oo',
-        layers: ['.tunnel', '.hole>under-fig'], mark: 't-under', lines: ['Underground Methods'], kind: 'Vlog', by: 'Red Box' }
+        layers: ['wall-off', 'wall-on', '.dusk', 'under-man'], mark: 'ug-title', lines: ['Underground Methods'], kind: 'Vlog', by: 'Red Box' }
     ]
   },
   {

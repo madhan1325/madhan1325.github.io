@@ -23,6 +23,9 @@
   var byId = {}, filters = '';
   var place = function (a) { return 'grid-column:' + a[0] + '/span ' + a[2] + ';grid-row:' + a[1] + '/span ' + a[3]; };
 
+  /* a billboard of ten three-sided slats */
+  var SLATS = Array.apply(0, Array(10)).map(function (_, i) { return '<i style="--i:' + i + '">' + [0, 1, 2].map(function (k) { return '<b style="--k:' + k + '"></b>'; }).join('') + '</i>'; }).join('');
+
   function poster(p) {
     byId[p.id] = p;
     var name = p.title || p.lines.join(' ').replace(' .', '.');
@@ -39,7 +42,7 @@
         : p.lines.map(function (l) { return '<b data-t="' + esc(l) + '">' + esc(l) + '</b>'; }).join(' ')) + '</span>';
       out += '<span class="pic">' + p.layers.map(function (l) {
         var n = l.split('>'), pic = n.pop(), still = pic && pic.charAt(0) !== '.' ? img('img/films/' + pic, 'class="l-' + pic + '" alt=""') : '';
-        return n.length || !still ? '<i class="' + (n[0] || pic).slice(1) + '">' + still + '</i>' : still;
+        return n.length || !still ? '<i class="' + (n[0] || pic).slice(1) + '">' + (l === '.slats' ? SLATS : still) + '</i>' : still;
       }).join('') + '</span>' + (p.over ? ttl : '') +
         '<span class="foot">' + (p.over ? '' : ttl) + '<span class="cr"><span>' + esc(p.kind) + '</span>' + (p.by ? '<span>' + esc(p.by) + '</span>' : '') + '</span></span>';
     } else if (p.art) {
@@ -56,13 +59,13 @@
     return out + '</span></' + (p.url ? 'a' : 'button') + '>';
   }
 
-  /* a small tribute on the cinema roof */
-  var EGG = '<button class="egg" type="button" aria-label="Thalapathy Vijay, a tribute"><b lang="ta">தளபதி!</b><span>' + img('img/vijay', 'width="614" height="644" alt=""') + '</span></button>';
+  /* a tribute, rising with the sun over the Reels section */
+  var EGG = '<button class="egg" type="button" aria-label="Thalapathy Vijay, a tribute"><b lang="ta">தளபதி!</b><span>' + img('img/vijay-sun', 'width="960" height="1028" alt=""').replace('loading="lazy" ', '') + '</span></button>';
 
   $('#wall').innerHTML = WALL.map(function (s) {
     return '<section class="patch" id="' + s.id + '" aria-labelledby="h-' + s.id + '">' +
       '<div class="scene"><h3 class="sign" id="h-' + s.id + '">' + esc(s.title) + '</h3>' +
-      '<img src="' + BLANK + '" data-src="assets/art/' + s.id + '.svg" alt="" width="2400" height="760">' + (s.id === 'films' ? EGG : '') + '</div><div class="grid">' +
+      '<img src="' + BLANK + '" data-src="assets/art/' + s.id + '.svg" alt="" width="2400" height="760"></div><div class="grid">' +
       (s.prop ? '<span class="prop prop-' + s.prop + '" style="' + place(s.at) + '" aria-hidden="true"><img src="assets/art/' + s.prop + '.svg?v=7" alt="" loading="lazy"></span>' : '') +
       s.items.map(poster).join('') +
       (s.stencil ? '<p class="stencil" style="' + place(s.stencil) + '"><span lang="ta">சுவரொட்டி ஒட்டாதீர்கள்</span><span>Stick no bills</span></p>' : '') +
@@ -115,12 +118,17 @@
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       soon.unobserve(e.target);
-      var sc = e.target, im = $('img', sc), src = im.dataset.src, still = function () { im.src = src; };
-      if (reduce || !window.fetch) return still();
-      fetch(src.replace('.svg', '-live.html?v=7')).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+      var sc = e.target, im = $('img', sc), src = im.dataset.src, sea = sc.parentNode.id === 'reels';
+      var layer = function (h) {
         var d = document.createElement('div');
-        d.className = 'live-art'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
-        im.after(d); seen.observe(sc);
+        d.className = 'live-art'; d.innerHTML = h;
+        [].forEach.call(d.children, function (c) { if (!c.matches('.egg')) c.setAttribute('aria-hidden', 'true'); });
+        im.after(d); return d;
+      };
+      var still = function () { im.src = src; if (sea) layer(EGG).classList.add('run'); };
+      if (reduce || !window.fetch) return still();
+      fetch(src.replace('.svg', '-live.html?v=10')).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+        layer(h.replace('<!--sun-->', EGG)); seen.observe(sc);
       }).catch(still);
     });
   }, { rootMargin: '120% 0px' });
@@ -179,11 +187,12 @@
     })(i);
   }
   if (hover && !reduce) document.addEventListener('pointerdown', function (e) { if (e.button === 0 && !e.target.closest('dialog,.egg,input,textarea')) pop(e.clientX, e.clientY, 7, 46); }, { passive: true });
-  var egg = $('.egg'), bye;
-  egg.addEventListener('click', function () {
+  var bye;
+  $('#wall').addEventListener('click', function (e) {
+    var egg = e.target.closest('.egg'); if (!egg) return;
     var r = egg.getBoundingClientRect();
     egg.classList.add('hi'); clearTimeout(bye); bye = setTimeout(function () { egg.classList.remove('hi'); }, 2600);
-    if (!reduce) pop(r.left + r.width / 2, r.top + r.height * .4, 26, Math.min(230, innerWidth * .4));
+    if (!reduce) pop(r.left + r.width / 2, r.top + r.height * .4, 26, Math.min(260, innerWidth * .4));
   });
 
   /* ---- player ---- */
