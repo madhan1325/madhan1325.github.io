@@ -15,6 +15,10 @@
       '<feComponentTransfer><feFuncR type="table" tableValues="' + ch[0] + '"/><feFuncG type="table" tableValues="' + ch[1] + '"/><feFuncB type="table" tableValues="' + ch[2] + '"/></feComponentTransfer></filter>';
   }
 
+  /* the film artwork has lighter AVIF copies; older browsers get the webp */
+  var img = function (base, attrs) { return '<picture><source type="image/avif" srcset="assets/' + base + '.avif?v=7"><img src="assets/' + base + '.webp?v=7" ' + attrs + ' loading="lazy" decoding="async"></picture>'; };
+  var BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2400 760'/%3E";
+
   /* ---- build the wall ---- */
   var byId = {}, filters = '';
   var place = function (a) { return 'grid-column:' + a[0] + '/span ' + a[2] + ';grid-row:' + a[1] + '/span ' + a[3]; };
@@ -24,7 +28,7 @@
     var name = p.title || p.lines.join(' ').replace(' .', '.');
     p.name = name;
     var act = p.yt || p.sound ? 'Play' : p.large ? 'View' : 'Watch on Instagram';
-    var cls = 'po ' + (p.art ? 'art ' + (p.layers ? 'film ' : '') + 'p-' + p.id : 'billp') + (p.wide ? ' wide' : '');
+    var cls = 'po ' + (p.art ? 'art ' + (p.layers ? 'film ' : '') + (p.own ? 'own ' : '') + 'p-' + p.id : 'billp') + (p.wide ? ' wide' : '');
     var open = p.url
       ? '<a class="' + cls + '" href="' + p.url + '" target="_blank" rel="noopener"'
       : '<button type="button" class="' + cls + '"';
@@ -34,7 +38,7 @@
       var ttl = '<span class="ttl">' + p.lines.map(function (l) { return '<b data-t="' + esc(l) + '">' + esc(l) + '</b>'; }).join(' ') + '</span>';
       out += '<span class="pic">' + p.layers.map(function (l) {
         return l.charAt(0) === '.' ? '<i class="' + l.slice(1) + '"></i>'
-          : '<img class="l-' + l + '" src="assets/img/films/' + l + '.webp" alt="" loading="lazy" decoding="async">';
+          : img('img/films/' + l, 'class="l-' + l + '" alt=""');
       }).join('') + '</span>' + (p.over ? ttl : '') +
         '<span class="foot">' + (p.over ? '' : ttl) + '<span class="cr"><span>' + esc(p.kind) + '</span>' + (p.by ? '<span>' + esc(p.by) + '</span>' : '') + '</span></span>';
     } else if (p.art) {
@@ -54,8 +58,8 @@
   $('#wall').innerHTML = WALL.map(function (s) {
     return '<section class="patch" id="' + s.id + '" aria-labelledby="h-' + s.id + '">' +
       '<div class="scene"><h3 class="sign" id="h-' + s.id + '">' + esc(s.title) + '</h3>' +
-      '<img src="assets/art/' + s.id + '.svg" alt="" width="2400" height="760" loading="lazy" decoding="async"></div><div class="grid">' +
-      (s.prop ? '<span class="prop prop-' + s.prop + '" style="' + place(s.at) + '" aria-hidden="true"><img src="assets/art/' + s.prop + '.svg" alt="" loading="lazy"></span>' : '') +
+      '<img src="' + BLANK + '" data-src="assets/art/' + s.id + '.svg" alt="" width="2400" height="760"></div><div class="grid">' +
+      (s.prop ? '<span class="prop prop-' + s.prop + '" style="' + place(s.at) + '" aria-hidden="true"><img src="assets/art/' + s.prop + '.svg?v=7" alt="" loading="lazy"></span>' : '') +
       s.items.map(poster).join('') +
       (s.stencil ? '<p class="stencil" style="' + place(s.stencil) + '"><span lang="ta">சுவரொட்டி ஒட்டாதீர்கள்</span><span>Stick no bills</span></p>' : '') +
       (s.space ? '<a class="space" href="#book" style="' + place(s.space) + '"><span>This space is free</span><small>Book it for your next video</small></a>' : '') +
@@ -73,7 +77,7 @@
   function live(el, on) {
     var p = byId[el.dataset.id];
     el.classList.toggle('on', on);
-    if (!p.clip || reduce) return;
+    if (!p.clip || reduce || (navigator.connection && navigator.connection.saveData)) return;
     var v = $('video', el);
     if (on && !v) {
       v = document.createElement('video');
@@ -99,6 +103,39 @@
     var mid = new IntersectionObserver(function (es) { es.forEach(function (e) { live(e.target, e.isIntersecting); }); }, { rootMargin: '-46% 0px -46% 0px' });
     arts.forEach(function (el) { mid.observe(el); });
   }
+
+  /* ---- title illustrations move on a loop. Each one is fetched once, shortly before it is needed, as a
+          drawing cut into layers (assets/art/<name>-live.html), and rests while it is off screen.
+          With reduced motion, or if that fails, the still drawing is used ---- */
+  var soon = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      soon.unobserve(e.target);
+      var sc = e.target, im = $('img', sc), src = im.dataset.src, still = function () { im.src = src; };
+      if (reduce || !window.fetch) return still();
+      fetch(src.replace('.svg', '-live.html?v=7')).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+        var d = document.createElement('div');
+        d.className = 'live-art'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
+        im.after(d); seen.observe(sc);
+      }).catch(still);
+    });
+  }, { rootMargin: '120% 0px' });
+  var seen = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { $('.live-art', e.target).classList.toggle('run', e.isIntersecting); });
+  }, { rootMargin: '25% 0px' });
+  $$('.scene').forEach(function (s) { soon.observe(s); });
+
+  /* ---- the marquee marks where you are, and the curtain closes at the end ---- */
+  var here = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var a = $('.bar a[href="#' + (e.target.id || 'about') + '"]');
+      if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  here.observe($('#work')); here.observe($('.lower'));
+  var end = $('.end');
+  if (reduce) end.classList.add('shut');
+  else new IntersectionObserver(function (es) { if (es[0].isIntersecting) end.classList.add('shut'); }, { threshold: .3 }).observe(end);
 
   /* ---- posters get pasted up as they arrive ---- */
   if (!reduce) {

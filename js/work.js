@@ -16,6 +16,7 @@
    A film poster with "layers" is built from artwork in assets/img/films, back to front.
    A name that starts with a dot is a shape drawn in css/site.css.
      over    true = the title sits on the artwork instead of above the credit line
+     own     true = the original thumbnail is the artwork, so the title goes in the bar below it
    A bill (no "art") shows a cover exactly as you made it.
 
    clip  short silent loop that plays on hover.
@@ -24,22 +25,20 @@
    ====================================================================== */
 window.WALL = [
   {
-    id: 'films', title: 'Films and music', prop: 'projector', at: [1, 1, 8, 4], rows: 26,
+    id: 'films', title: 'Films and music', prop: 'projector', at: [1, 1, 8, 4], rows: 21,
     items: [
-      { id: 'split', art: true, at: [9, 1, 7, 12], tilt: -.6, yt: 'AlZs3LU30IM', list: 'PLc5baTa0m9c8fi4nf8kYr3dpCZzYCcfx6',
-        layers: ['split-b', 'split-a', '.cutline'], lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
-      { id: 'd50', art: true, at: [16, 1, 9, 12], tilt: .8, wide: true, yt: '4NvPfahWTLQ',
-        layers: ['.rays', '.big', 'd50'], lines: ['D50'], kind: 'Dhanush mashup', by: 'Red Box' },
+      { id: 'd50', art: true, own: true, at: [9, 1, 16, 10], tilt: .5, wide: true, yt: '4NvPfahWTLQ',
+        layers: ['d50-bg', 'd50'], lines: ['D50'], kind: 'Dhanush mashup', by: 'Red Box' },
       { id: 'storm', art: true, at: [1, 5, 8, 10], tilt: -1, wide: true, yt: 'ltdwPz6Q2S4',
-        layers: ['storm', '.rain', '.bolt'], over: true, lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
-      { id: 'under', art: true, at: [1, 15, 8, 12], tilt: .7, yt: 'fJf0jXhr3oo',
-        layers: ['.rings', 'under'], lines: ['Underground', 'Methods'], kind: 'Vlog with L1 Gaming Café', by: 'Red Box' },
-      { id: 'montage', art: true, at: [9, 13, 8, 6], tilt: .6, wide: true, clip: 'clips/montage.mp4', sound: 'clips/montage-sound.mp4',
-        layers: ['.strip-a', '.strip-b'], over: true, lines: ['Montages'], kind: 'Portraits and places' },
-      { id: 'poova', art: true, at: [9, 19, 8, 8], tilt: -.9, wide: true, clip: 'clips/poova.mp4', sound: 'clips/poova-sound.mp4',
+        layers: ['storm', '.rain'], lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
+      { id: 'split', art: true, at: [9, 11, 8, 11], tilt: -.6, yt: 'AlZs3LU30IM', list: 'PLc5baTa0m9c8fi4nf8kYr3dpCZzYCcfx6', clip: 'clips/split.mp4',
+        layers: ['split'], lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
+      { id: 'poova', art: true, at: [1, 15, 8, 7], tilt: .8, clip: 'clips/poova.mp4', sound: 'clips/poova-sound.mp4',
         layers: ['poova', '.bloom', '.bloom two'], lines: ['Poova Pola'], kind: 'Lyrical video' },
-      { id: 'wedding', art: true, at: [17, 13, 8, 14], tilt: .5, wide: true, clip: 'clips/wedding.mp4', sound: 'clips/wedding-sound.mp4',
-        layers: ['wedding', '.garland'], lines: ['Wedding', 'Montage'], kind: 'Wedding film' }
+      { id: 'montage', art: true, at: [17, 11, 8, 6], tilt: .7, wide: true, clip: 'clips/montage.mp4?v=7', sound: 'clips/montage-sound.mp4',
+        layers: ['montage', '.strip-a'], over: true, lines: ['Montages'], kind: 'Portraits and places' },
+      { id: 'under', art: true, own: true, at: [17, 17, 8, 5], tilt: -.6, wide: true, yt: 'fJf0jXhr3oo',
+        layers: ['under-bg', 'under'], lines: ['Underground Methods'], kind: 'Vlog', by: 'Red Box' }
     ]
   },
   {
