@@ -245,7 +245,7 @@ dialog :focus-visible{outline-color:var(--turmeric)}
   .sun{left:60cqw;top:auto;bottom:-6cqh;width:min(100cqw,56cqh);transform:translate(-50%,0)}
   .js:not(.printed) .sun{transform:translate(-50%,30%)}
   .me{left:60cqw;top:auto;bottom:-29cqh;height:80cqh}
-  .skyline{height:15cqh}
+  .skyline{height:15cqh;z-index:-3}
 }
 @media(max-width:760px){
   :root{--m:16px}
