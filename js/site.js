@@ -35,7 +35,8 @@
     var out = open + ' data-id="' + p.id + '" style="' + place(p.at) + ';--t:' + (p.tilt || 0) + 'deg" aria-label="' +
       esc(act + ': ' + name + (p.kind ? ', ' + p.kind : '') + (p.by ? ', ' + p.by : '')) + '"><span class="pp">';
     if (p.layers) {
-      var ttl = '<span class="ttl">' + p.lines.map(function (l) { return '<b data-t="' + esc(l) + '">' + esc(l) + '</b>'; }).join(' ') + '</span>';
+      var ttl = '<span class="ttl">' + (p.mark ? '<img class="mark" src="assets/img/films/' + p.mark + '.svg" alt="">'
+        : p.lines.map(function (l) { return '<b data-t="' + esc(l) + '">' + esc(l) + '</b>'; }).join(' ')) + '</span>';
       out += '<span class="pic">' + p.layers.map(function (l) {
         return l.charAt(0) === '.' ? '<i class="' + l.slice(1) + '"></i>'
           : img('img/films/' + l, 'class="l-' + l + '" alt=""');

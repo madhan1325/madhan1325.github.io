@@ -15,6 +15,7 @@
      lines   the title, one entry per line
    A film poster with "layers" is built from artwork in assets/img/films, back to front.
    A name that starts with a dot is a shape drawn in css/site.css.
+     mark    a drawn title from assets/img/films, used instead of the typed one
      over    true = the title sits on the artwork instead of above the credit line
      own     true = the original thumbnail is the artwork, so the title goes in the bar below it
    A bill (no "art") shows a cover exactly as you made it.
@@ -30,9 +31,9 @@ window.WALL = [
       { id: 'd50', art: true, own: true, at: [9, 1, 16, 10], tilt: .5, wide: true, yt: '4NvPfahWTLQ',
         layers: ['d50-bg', 'd50'], lines: ['D50'], kind: 'Dhanush mashup', by: 'Red Box' },
       { id: 'storm', art: true, at: [1, 5, 8, 10], tilt: -1, wide: true, yt: 'ltdwPz6Q2S4',
-        layers: ['storm', '.rain'], lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
+        layers: ['storm', '.rain'], mark: 't-storm', lines: ['Silent', 'Storm'], kind: 'Short film', by: 'Red Box' },
       { id: 'split', art: true, at: [9, 11, 8, 11], tilt: -.6, yt: 'AlZs3LU30IM', list: 'PLc5baTa0m9c8fi4nf8kYr3dpCZzYCcfx6', clip: 'clips/split.mp4',
-        layers: ['split'], lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
+        layers: ['split'], mark: 't-split', lines: ['Split'], kind: 'Short film', by: 'Outbox Studios' },
       { id: 'poova', art: true, at: [1, 15, 8, 7], tilt: .8, clip: 'clips/poova.mp4', sound: 'clips/poova-sound.mp4',
         layers: ['poova', '.bloom', '.bloom two'], lines: ['Poova Pola'], kind: 'Lyrical video' },
       { id: 'montage', art: true, at: [17, 11, 8, 6], tilt: .7, wide: true, clip: 'clips/montage.mp4?v=7', sound: 'clips/montage-sound.mp4',
@@ -42,15 +43,15 @@ window.WALL = [
     ]
   },
   {
-    id: 'motion', title: 'Motion and product', prop: 'auto', at: [10, 1, 15, 3], rows: 22, stencil: [15, 17, 10, 6],
+    id: 'motion', title: 'Motion and product', prop: 'auto', at: [8, 1, 17, 3], rows: 23, stencil: [15, 17, 10, 6],
     items: [
-      { id: 'thaka', art: true, at: [1, 1, 9, 12], tilt: .8, wide: true, still: 'img/thaka-red.webp', clip: 'clips/thaka.mp4', sound: 'clips/thaka-sound.mp4',
-        inks: ['#2a0508', '#c1121f', '#ff7a00', '#ffe14a'], lines: ['Thika', 'Thaka', 'Thaka'], kind: 'Typography reel' },
-      { id: 'chatops', art: true, at: [10, 4, 8, 9], tilt: -.7, wide: true, still: 'img/chatops.webp', clip: 'clips/chatops.mp4', sound: 'clips/chatops-sound.mp4',
+      { id: 'doocti', art: true, own: true, at: [1, 1, 7, 13], tilt: .8, clip: 'clips/doocti.mp4', sound: 'clips/doocti-sound.mp4',
+        layers: ['doocti'], lines: ['Doocti'], kind: 'Reel' },
+      { id: 'chatops', art: true, at: [8, 4, 10, 9], tilt: -.7, wide: true, still: 'img/chatops.webp', clip: 'clips/chatops.mp4', sound: 'clips/chatops-sound.mp4',
         inks: ['#0b2b4a', '#0a7d86', '#7fd6c2', '#ffffff'], lines: ['ChatOps', '.Health'], kind: 'Product demo' },
       { id: 'tevatel-reel-01', at: [18, 4, 7, 12], tilt: 1, title: 'Tevatel AI chatbot', url: 'https://www.instagram.com/reel/DdEMpOxNUjJ/', alt: 'Tevatel AI chatbot reel: a robot beside chat replies' },
-      { id: 'tevatel-reel-02', at: [1, 13, 8, 10], tilt: -.9, title: 'Tevatel brand reel', url: 'https://www.instagram.com/reel/DgHc8BnTaeR/', alt: 'Tevatel reel: a man facing the Tevatel office at dusk' },
-      { id: 'tevatel-reel-03', at: [9, 13, 6, 10], tilt: .6, title: 'Tevatel contact centre', url: 'https://www.instagram.com/reel/De_hlUct0oK/', alt: 'Tevatel reel: agents with headsets in a busy contact centre' }
+      { id: 'tevatel-reel-02', at: [1, 14, 8, 10], tilt: -.9, title: 'Tevatel brand reel', url: 'https://www.instagram.com/reel/DgHc8BnTaeR/', alt: 'Tevatel reel: a man facing the Tevatel office at dusk' },
+      { id: 'tevatel-reel-03', at: [9, 13, 6, 11], tilt: .6, title: 'Tevatel contact centre', url: 'https://www.instagram.com/reel/De_hlUct0oK/', alt: 'Tevatel reel: agents with headsets in a busy contact centre' }
     ]
   },
   {
@@ -67,14 +68,14 @@ window.WALL = [
     ]
   },
   {
-    id: 'design', title: 'Posters and carousels', prop: 'paints', at: [1, 1, 8, 4], rows: 21,
+    id: 'design', title: 'Posters and carousels', prop: 'paints', at: [1, 1, 7, 4], rows: 24,
     items: [
-      { id: 'tevatel-carousel-02', at: [9, 1, 7, 9], tilt: .7, title: 'WhatsApp message types', by: 'Tevatel carousel', large: true, more: 'https://www.instagram.com/p/DcSnvtME7Td/', alt: 'Carousel cover: 4 WhatsApp message types that move businesses forward' },
-      { id: 'tevatel-poster-01', at: [16, 1, 9, 12], tilt: -.6, title: 'Click to call', by: 'Tevatel poster', large: true, alt: 'Poster: Your next lead is one click away' },
-      { id: 'tevatel-poster-03', at: [1, 5, 8, 10], tilt: -1.1, title: 'Waiting for calls?', by: 'Tevatel poster', large: true, alt: 'Poster: Waiting for calls? A figure leaning on a giant green handset' },
-      { id: 'tevatel-carousel-01', at: [9, 10, 7, 9], tilt: -.8, title: 'Busy lines', by: 'Tevatel carousel', large: true, more: 'https://www.instagram.com/p/Df89DPBk52s/', alt: 'Carousel cover: When lines are busy, patients call elsewhere' },
-      { id: 'tevatel-poster-02', at: [1, 15, 7, 7], tilt: .9, title: 'WhatsApp API', by: 'Tevatel poster', large: true, alt: 'Poster: Transform your communication with WhatsApp API' },
-      { id: 'tevatel-carousel-03', at: [17, 13, 8, 8], tilt: 1, title: 'AI voice agents', by: 'Tevatel carousel', large: true, alt: 'Carousel cover: Still handling every customer call manually?' }
+      { id: 'tevatel-dec23', at: [16, 1, 9, 12], tilt: -.6, title: 'One panel for patient calls', by: 'Tevatel carousel', large: true, more: 'https://www.instagram.com/p/DhSsXLUk33r/', alt: 'Carousel cover: One panel for patient calls, with the Doocti bird mascot in a headset' },
+      { id: 'tevatel-dec14', at: [8, 2, 8, 11], tilt: .7, title: 'Insurance renewals with AI', by: 'Tevatel poster', large: true, more: 'https://www.instagram.com/p/Dg7ajJ0Nrtc/', alt: 'Poster: Insurance renewals with AI, a man relaxing on a bean bag with a laptop' },
+      { id: 'tevatel-dec02', at: [16, 13, 9, 12], tilt: .6, title: 'Calls keep coming', by: 'Tevatel carousel', large: true, more: 'https://www.instagram.com/p/DgchTcVkwGn/', alt: 'Carousel cover: Calls keep coming. Customers keep leaving. A worried man holding two ringing phones' },
+      { id: 'tevatel-nov30', at: [1, 5, 7, 10], tilt: -1, title: 'Smart communication', by: 'Tevatel poster', large: true, more: 'https://www.instagram.com/p/DgXXaYpE1Lp/', alt: 'Poster: Smart communication for a smarter business, two people reaching for a WhatsApp cube' },
+      { id: 'tevatel-nov27', at: [8, 13, 8, 11], tilt: -.8, title: 'Patient engagement', by: 'Tevatel poster', large: true, more: 'https://www.instagram.com/p/DgPml-fk67t/', alt: 'Poster: AI-powered patient engagement, a clinic chat on a phone' },
+      { id: 'tevatel-carousel-01', at: [1, 15, 7, 10], tilt: .9, title: 'Busy lines', by: 'Tevatel carousel', large: true, more: 'https://www.instagram.com/p/Df89DPBk52s/', alt: 'Carousel cover: When lines are busy, patients call elsewhere' }
     ]
   }
 ];
