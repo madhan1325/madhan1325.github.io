@@ -115,49 +115,103 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .ttl b{display:block;font-weight:400}
 .cr{position:absolute;z-index:3;left:5cqw;right:5cqw;bottom:3cqh;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1em;font-weight:700;font-size:clamp(15px,4.4cqw,22px);line-height:1.15}
 
-.p-split{--g:#0d0714;--p:54% 0;--z:1.55}
-.p-split .pic{inset:0 0 24cqh}
-.p-split .pic::after{content:"";position:absolute;inset:auto 0 -1px;height:34%;background:linear-gradient(transparent,#0d0714 78%)}
-.p-split .ttl{top:56cqh;font:900 35cqw/1 var(--el);color:#fff;text-align:center;letter-spacing:-.02em}
+/*FILMS*/
+/* Films and music: each poster is built from layers, back to front. The title and credit
+   line share .foot, so they can never print over each other at any size. */
+.film .pic{inset:0;background:var(--g)}
+.film .pic i{position:absolute;display:block}
+.film .pic img{transform:none}
+.film .foot{position:absolute;z-index:3;left:0;right:0;bottom:0;display:block;background:var(--fb);pointer-events:none}
+.film .foot .ttl{position:relative;display:block}
+.film .cr{position:relative;left:auto;right:auto;bottom:auto;padding:.55em 4.5cqw .4em;background:var(--cb,transparent);color:var(--cc);font-size:clamp(15px,4.1cqw,21px);gap:0 1em}
+.film .pic video.live{z-index:2}
+
+/* Split: one man, two halves */
+.p-split{--g:#DC0C0C;--fb:#170F1A;--cc:#FFF6E6}
+.p-split .pic{inset:0 0 25cqh}
+.film .l-split-b{object-position:0 0;transform:translate(9%,5%) scale(1.12)}
+.film .l-split-a{object-position:50% 0;clip-path:inset(0 50% 0 0);transition:clip-path .55s var(--out)}
+.p-split .cutline{left:50%;top:0;bottom:0;width:1.6cqw;margin-left:-.8cqw;background:#FFF6E6;transition:left .55s var(--out)}
+.p-split.on .l-split-a{clip-path:inset(0 0 0 0)}
+.p-split.on .cutline{left:101.5%}
+.p-split .foot{min-height:26cqh;padding-top:1.4cqh;display:flex;flex-direction:column;justify-content:flex-end}
+.p-split .ttl{margin-bottom:1.4cqh;font:900 37cqw/1 var(--el);text-align:center;letter-spacing:-.03em}
 .p-split .ttl b{position:relative;color:transparent}
-.p-split .ttl b::before,.p-split .ttl b::after{content:attr(data-t);position:absolute;inset:0;color:#fff4ea}
-.p-split .ttl b::before{clip-path:polygon(0 0,100% 0,100% 44%,0 56%);transform:translate(-3cqw,0);transition:transform .35s var(--out)}
-.p-split .ttl b::after{clip-path:polygon(0 58%,100% 46%,100% 100%,0 100%);transform:translate(3cqw,0);transition:transform .35s var(--out)}
-.p-split.on .ttl b::before{transform:translate(-5cqw,-1cqh)}.p-split.on .ttl b::after{transform:translate(5cqw,1cqh)}
-.p-split .cr{color:#ffc9b8}
+.p-split .ttl b::before,.p-split .ttl b::after{content:attr(data-t);position:absolute;inset:0;color:#FFF6E6;transition:transform .45s var(--out)}
+.p-split .ttl b::before{clip-path:polygon(0 -10%,100% -10%,100% 47%,0 57%);transform:translateX(-2.4cqw)}
+.p-split .ttl b::after{clip-path:polygon(0 60%,100% 50%,100% 120%,0 120%);transform:translateX(2.4cqw);color:#FFB937}
+.p-split.on .ttl b::before,.p-split.on .ttl b::after{transform:none}
 
-.p-d50{--g:#FFCB1F;--p:50% 0}
-.p-d50 .pic{inset:0 0 25cqh}
-.p-d50 .ttl{bottom:11.5cqh;font:400 38cqw/.8 var(--sk);text-align:center;color:#D3180F;-webkit-text-stroke:.05em #FFFDF6;paint-order:stroke fill;text-shadow:.02em .02em 0 #3a0410,.04em .04em 0 #3a0410,.06em .06em 0 #3a0410,.08em .08em 0 #3a0410;transform:rotate(-4deg)}
-.p-d50 .cr{color:#3a0410}
+/* D50: the star stands in front of his own title */
+.p-d50{--g:#FFB937;--fb:#DC0C0C;--cc:#FFF6E6}
+.p-d50 .rays{left:50%;top:46%;width:230cqw;aspect-ratio:1;margin:-115cqw 0 0 -115cqw;border-radius:50%;background:repeating-conic-gradient(#FFB937 0 7.5deg,#F98A2B 7.5deg 15deg);animation:turn 70s linear infinite paused}
+.p-d50.on .rays{animation-play-state:running}
+@keyframes turn{to{transform:rotate(1turn)}}
+.p-d50 .big{left:50%;top:50%;width:84cqw;aspect-ratio:1;margin:-42cqw 0 0 -42cqw;border-radius:50%;background:#DC0C0C}
+.film .l-d50{object-fit:contain;object-position:50% 0;inset:auto;left:9%;top:15%;width:82%;height:auto;transform-origin:50% 60%;transition:transform .5s var(--out)}
+.p-d50.on .l-d50{transform:scale(1.05)}
+.p-d50 .foot{background:none}
+.p-d50 .ttl{font:800 44cqw/.78 var(--sk);text-align:center;color:#FFF6E6;-webkit-text-stroke:.06em #170F1A;paint-order:stroke fill;text-shadow:.02em .025em 0 #170F1A,.04em .05em 0 #170F1A,.06em .075em 0 #170F1A;transform:rotate(-4deg);margin-bottom:4.4cqh}
+.p-d50 .cr{background:#170F1A;color:#FFB937}
 
-.p-storm{--g:#0a1038;--p:88% 100%;--z:1.22}
-.p-storm .pic{inset:0 0 18cqh}
-.p-storm .ttl{bottom:11cqh;padding-left:4cqw;font:400 22.5cqw/.88 var(--bo);color:#F2FBFF;transform:rotate(-7deg) skewX(-7deg);transform-origin:0 100%;text-shadow:.03em .03em 0 #17409a,.06em .06em 0 #17409a,.09em .09em 0 #17409a;letter-spacing:-.03em}
-.p-storm .ttl b+b{color:#FFE14A;padding-left:6cqw}
-.p-storm .cr{color:#bfe9f5}
+/* Silent Storm: a quiet word, then a loud one */
+.p-storm{--g:#2A1B5A;--fb:#170F1A;--cc:#FFF6E6}
+.p-storm .pic{inset:0 0 8cqh}
+.film .l-storm{top:auto;bottom:0;height:78%;object-position:30% 0}
+.p-storm .pic::after{content:"";position:absolute;left:0;right:0;top:21%;height:24%;background:linear-gradient(#2A1B5A 6%,transparent)}
+.p-storm .rain{inset:-20% -20% -20%;background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,246,230,.2) 22px 23.5px,transparent 23.5px 41px);opacity:0;transition:opacity .3s}
+.p-storm.on .rain{opacity:1;animation:rain .7s linear infinite}
+@keyframes rain{to{transform:translate(-42.4px,0)}}
+.p-storm .bolt{z-index:1;right:4%;top:0;width:25%;height:58%;background:#FFB937;clip-path:polygon(48% 0,100% 0,66% 36%,96% 36%,8% 100%,38% 52%,6% 52%);transform-origin:60% 0;transition:transform .45s var(--out)}
+.p-storm.on .bolt{transform:scale(1.12,1.2)}
+.p-storm .ttl{top:3.4cqh;padding-left:5cqw;color:#FFF6E6}
+.p-storm .ttl b{font:400 13cqw/1 var(--el)}
+.p-storm .ttl b+b{font:400 27cqw/.86 var(--bo);letter-spacing:-.035em;color:#FFF6E6;text-shadow:.025em .03em 0 #DC0C0C,.05em .06em 0 #DC0C0C;margin-left:-.02em}
 
-.p-under{--g:#10220d;--p:92% 0;--z:1.35}
-.p-under .pic::after{content:"";position:absolute;inset:38% 0 -1px;background:linear-gradient(transparent,#10220d 62%)}
-.p-under .ttl{left:4cqw;bottom:13cqh;font:400 13.4cqw/.92 var(--bo);color:#C9F23A;letter-spacing:-.01em;text-shadow:.03em .03em 0 #10220d,.06em .06em 0 #10220d}
-.p-under .ttl b{font-weight:400}
-.p-under .cr{color:#F6FFD0;left:4cqw;font-size:clamp(15px,4.2cqw,22px)}
+/* Underground Methods: looking up out of the tunnel */
+.p-under{--g:#0F3D2A;--fb:#C9F23A;--cc:#0B1B12}
+.p-under .rings{left:50%;top:36%;width:230cqw;aspect-ratio:1;margin:-115cqw 0 0 -115cqw;border-radius:50%;background:repeating-radial-gradient(circle,#0F3D2A 0 7cqw,#1E8B52 7cqw 14cqw);transition:transform .8s var(--out)}
+.p-under.on .rings{transform:scale(1.35)}
+.film .l-under{inset:auto;left:2%;top:7cqh;width:100%;height:auto;object-fit:contain;transition:transform .5s var(--out);transform-origin:50% 80%}
+.p-under.on .l-under{transform:translateY(-1.5cqh) scale(1.03)}
+.p-under .ttl{padding:3.2cqw 4.5cqw 0;font:400 13.6cqw/.9 var(--bo);letter-spacing:-.03em;color:#0B1B12}
+.p-under .cr{padding-top:.5em}
 
-.p-montage{--g:#14040a;--p:38% 50%}
-.p-montage .ttl{bottom:11cqh;padding:0 4cqw;font:400 19cqw/1 var(--sk);color:#FFF0DA;text-shadow:.02em .02em 0 #14040a,.04em .04em 0 #14040a,.06em .06em 0 #14040a}
-.p-montage .cr{color:#FFF0DA;text-shadow:0 0 8px #14040a}
+/* Montages: two strips of film running past each other */
+.p-montage{--g:#1E8584;--fb:transparent;--cc:#FFF6E6}
+.p-montage .strip-a,.p-montage .strip-b{left:-12%;width:124%;height:45%;background:url(../assets/img/films/strip.webp) 0 0/auto 100% repeat-x;animation:strip 26s linear infinite paused}
+.p-montage .strip-a{top:-3%;transform:rotate(-2.5deg)}
+.p-montage .strip-b{bottom:3%;transform:rotate(-2.5deg);animation-direction:reverse;animation-delay:-13s}
+.p-montage.on .strip-a,.p-montage.on .strip-b{animation-play-state:running}
+@keyframes strip{to{background-position-x:-250cqh}}
+.p-montage .ttl{top:50%;transform:translateY(-58%) rotate(-2.5deg);left:-4cqw;right:-4cqw;padding:.02em 0 .1em;background:#FFB937;color:#DC0C0C;font:800 19cqw/1 var(--sk);text-align:center}
+.p-montage .ttl{transition:top .45s var(--out)}
+.p-montage.rolling.on .ttl{top:75%}
+.p-montage .cr{background:#170F1A}
 
-.p-poova{--g:#D4137D;--p:62% 50%}
-.p-poova .pic{inset:0 0 21cqh}
-.p-poova .ttl{bottom:12cqh;font:400 25cqw/.8 var(--sk);text-align:center;color:#FFE94A;text-shadow:.02em .02em 0 #2c0a4a,.04em .04em 0 #2c0a4a,.06em .06em 0 #2c0a4a;transform:rotate(-6deg)}
-.p-poova .ttl b+b{padding-left:12cqw}
-.p-poova .cr{color:#fff}
+/* Poova Pola: a single sleeve with flowers in the corners */
+.p-poova{--g:#D92F6E;--fb:none;--cc:#FFF6E6;--cb:#D92F6E}
+.p-poova .pic{inset:0 0 20cqh}
+.film .l-poova{object-position:50% 30%;transition:transform .6s var(--out)}
+.p-poova.on .l-poova{transform:scale(1.04)}
+.p-poova .bloom{z-index:3;right:-9cqw;top:-9cqw;width:32cqw;aspect-ratio:1;background:url(../assets/art/bloom.svg) 0 0/100% 100%;transition:transform .9s var(--out)}
+.p-poova .bloom.two{right:auto;top:auto;left:-10cqw;bottom:2cqh;width:27cqw}
+.p-poova.on .bloom{transform:rotate(72deg)}
+.p-poova .foot{background:radial-gradient(circle at 50% 100%,#D92F6E 0 5.4cqw,transparent 5.5cqw) 50% 0/10cqw 5.4cqw repeat-x,linear-gradient(#D92F6E,#D92F6E) 0 4.6cqw/100% 100% no-repeat;padding-top:3.4cqw}
+.p-poova .ttl{font:800 16.6cqw/1.02 var(--sk);text-align:center;color:#FFE27A;text-shadow:.025em .03em 0 #2A1B5A,.05em .06em 0 #2A1B5A;transform:rotate(-3deg);white-space:nowrap}
+.p-poova .cr{background:none}
 
-.p-wedding{--g:#FF9F1C;--p:47% 50%}
-.p-wedding .pic{inset:27cqh 0 0}
-.p-wedding .ttl{top:2.4cqh;font:400 min(20cqw,12.4cqh)/.9 var(--sk);text-align:center;color:#8E1150}
-.p-wedding .cr{color:#fff;text-shadow:0 0 8px #3b0a3f,0 0 3px #3b0a3f}
-
+/* Wedding Montage: a mandapam arch, garland across the top */
+.p-wedding{--g:#FFF6E6;--fb:#FFF6E6;--cc:#7E070B}
+.p-wedding .pic{background:#DC0C0C}
+.p-wedding .pic{--p:50% 30%}
+.film .l-wedding,.p-wedding .pic video{inset:9cqh 7cqw auto;width:86cqw;height:62cqh;object-position:50% 20%;border-radius:43cqw 43cqw 0 0;outline:1.5cqw solid #FFB937;outline-offset:1.4cqw}
+.p-wedding .garland{z-index:3;left:-2%;right:-2%;top:-1cqh;height:15cqh;background:url(../assets/art/garland.svg) 50% 0/100% 100% no-repeat;transform-origin:50% 0;transition:transform .6s var(--out)}
+.p-wedding.on .garland{transform:scaleY(1.14)}
+.p-wedding .foot{border-top:1.5cqw solid #FFB937}
+.p-wedding .ttl{padding-top:1.4cqh;font:800 21cqw/.88 var(--sk);text-align:center;color:#DC0C0C;letter-spacing:-.01em}
+.p-wedding .cr{justify-content:center;padding-top:.7em}
+/*END FILMS*/
 .p-thaka{--g:#B80F1B;--p:100% 8%;--z:1.3}
 .p-thaka .pic{inset:0}
 .p-thaka .ttl{left:4cqw;bottom:9.5cqh;font:400 27cqw/.84 var(--bo);color:#FFE14A;letter-spacing:-.02em}
@@ -265,7 +319,7 @@ dialog :focus-visible{outline-color:var(--turmeric)}
   .po{aspect-ratio:2/3;--t:0deg}
   .billp{aspect-ratio:9/17.5}
   #design .billp{aspect-ratio:4/5.9}
-  .wide{aspect-ratio:4/5}.p-under{aspect-ratio:4/3.3}.p-chatops{aspect-ratio:1}
+  .wide{aspect-ratio:4/5}.p-under{aspect-ratio:2/3}.p-montage{aspect-ratio:4/3}.p-poova{aspect-ratio:1}.p-chatops{aspect-ratio:1}
   .strip{font-size:15px;display:block}.strip b,.strip span{display:block}
   .stencil{max-width:100%}.stencil span{font-size:23px}.stencil span+span{font-size:40px}
   .space{margin:0;padding:30px 14px;font-size:36px}.space span{max-width:none}
