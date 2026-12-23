@@ -188,12 +188,10 @@ picture{display:contents}
 .p-split .pic::after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(transparent,#0B0A10)}
 .film .l-split{transition:transform 1.2s var(--out);transform-origin:60% 40%}
 .p-split.on .l-split{transform:scale(1.06)}
-.p-split .ttl{font:900 37cqw/1 var(--el);text-align:center;letter-spacing:-.03em}
-.p-split .ttl b{position:relative;color:transparent}
-.p-split .ttl b::before,.p-split .ttl b::after{content:attr(data-t);position:absolute;inset:0;color:#FFF6E6;transition:transform .45s var(--out)}
-.p-split .ttl b::before{clip-path:polygon(0 -10%,100% -10%,100% 47%,0 57%);transform:translateX(-2.4cqw)}
-.p-split .ttl b::after{clip-path:polygon(0 60%,100% 50%,100% 120%,0 120%);transform:translateX(2.4cqw);color:#FF3B2F}
-.p-split.on .ttl b::before,.p-split.on .ttl b::after{transform:none}
+/* the title is the film's own lettering, traced from its title card */
+.p-split .ttl{padding-bottom:2cqh}
+.p-split .mark{width:50cqw;margin:0 auto;transition:transform .7s var(--out);transform-origin:50% 100%}
+.p-split.on .mark{transform:scale(1.07)}
 
 /* D50 and Underground Methods: the original artwork, with the lead lifted off it */
 .film.own{--g:#170F1A;--fb:#170F1A;--cc:#FFF6E6;--bar-h:clamp(40px,3.6vw,64px)}
@@ -207,12 +205,17 @@ picture{display:contents}
 .film .l-d50{transform-origin:51% 100%}
 .p-d50.on .l-d50-bg{transform:scale(1.05)}
 .p-d50.on .l-d50{transform:scale(1.13)}
+/* Doocti: a whole vertical reel, never cropped */
+.p-doocti{--tc:#45E0A0}
+.film.p-doocti{--g:#071A33;--fb:#071A33}
+.film.p-doocti .pic img{object-position:50% 50%}
+.p-doocti.on .l-doocti{transform:scale(1.03)}
 .p-under{--tc:#5BF58A}
 .film .l-under{transform-origin:66% 100%}
 .p-under.on .l-under-bg{transform:scale(1.04)}
 .p-under.on .l-under{transform:scale(1.1)}
 
-/* Silent Storm: a quiet word, then a loud one */
+/* Silent Storm: the capitals and red S of the film's own poster */
 .p-storm{--g:#17110F;--fb:none;--cc:#FFF6E6}
 .p-storm .pic::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(transparent,rgba(23,15,26,.94) 74%)}
 .film .l-storm{object-position:50% 0;transition:transform 1.2s var(--out);transform-origin:55% 30%}
@@ -220,9 +223,8 @@ picture{display:contents}
 .p-storm .rain{z-index:1;inset:-20% -20% -20%;background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,246,230,.26) 22px 23.5px,transparent 23.5px 41px);opacity:0;transition:opacity .3s}
 .p-storm.on .rain{opacity:1;animation:rain .7s linear infinite}
 @keyframes rain{to{transform:translate(-42.4px,0)}}
-.p-storm .ttl{padding-left:5cqw;color:#FFF6E6}
-.p-storm .ttl b{font:400 13cqw/1 var(--el)}
-.p-storm .ttl b+b{font:400 29cqw/.86 var(--bo);letter-spacing:-.035em;text-shadow:.025em .03em 0 #DC0C0C,.05em .06em 0 #DC0C0C;margin-left:-.02em}
+.p-storm .ttl{padding:0 5cqw .5cqh}
+.p-storm .mark{width:100%;filter:drop-shadow(.7cqw .5cqw 0 #8E0A10)}
 
 /* Montages: one painted face, and the rest of the film running under it */
 .p-montage{--g:#170F1A;--fb:#170F1A;--cc:#FFF6E6}
@@ -246,12 +248,6 @@ picture{display:contents}
 .p-poova .ttl{font:800 16.6cqw/1.02 var(--sk);text-align:center;color:#FFE27A;text-shadow:.025em .03em 0 #2A1B5A,.05em .06em 0 #2A1B5A;transform:rotate(-3deg);white-space:nowrap}
 .p-poova .cr{background:none}
 /*END FILMS*/
-.p-thaka{--g:#B80F1B;--p:100% 8%;--z:1.3}
-.p-thaka .pic{inset:0}
-.p-thaka .ttl{left:4cqw;bottom:9.5cqh;font:400 27cqw/.84 var(--bo);color:#FFE14A;letter-spacing:-.02em}
-.p-thaka .ttl b{font-weight:400;transform-origin:0 50%}
-.p-thaka .ttl b:nth-child(2){color:transparent;-webkit-text-stroke:.018em #FFE14A}
-.p-thaka .cr{color:#FFE14A;font-size:clamp(17px,4.6cqw,26px)}
 
 .p-chatops{--g:#EAF7F3;--p:20% 50%}
 .p-chatops .pic{inset:0 0 29cqh}
@@ -365,8 +361,8 @@ dialog :focus-visible{outline-color:var(--turmeric)}
   .prop{margin:0;aspect-ratio:2/1}.prop-auto,.prop-boat{aspect-ratio:2.7/1}.prop-auto{margin-inline:-14px}.prop-boat{margin-inline:-14px}
   .po{aspect-ratio:2/3;--t:0deg}
   .billp{aspect-ratio:9/17.5}
-  #design .billp{aspect-ratio:4/5.9}
-  .wide{aspect-ratio:4/5}.film.own{aspect-ratio:16/10.4}.p-montage{aspect-ratio:4/3}.p-chatops{aspect-ratio:1}
+  #design .billp{aspect-ratio:4/6.75}
+  .wide{aspect-ratio:4/5}.film.own{aspect-ratio:16/10.4}.p-montage{aspect-ratio:4/3}.film.p-doocti{aspect-ratio:9/17.5}.p-chatops{aspect-ratio:1}
   .strip{font-size:15px;display:block}.strip b,.strip span{display:block}
   .stencil{max-width:100%}.stencil span{font-size:23px}.stencil span+span{font-size:40px}
   .space{margin:0;padding:30px 14px;font-size:36px}.space span{max-width:none}
