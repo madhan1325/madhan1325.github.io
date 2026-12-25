@@ -103,7 +103,11 @@
     k.sway('#hero-sun-halo-inner', { scale: 1.06, transformOrigin: '50% 50%', duration: 2.4 });
     k.sway('#hero-sun-halo-outer', { scale: 1.1, transformOrigin: '50% 50%', duration: 3.4 });
     /* the van crosses the flyover */
-    k.loop(gsap.timeline({ repeat: -1, repeatDelay: 1.5 })).fromTo('#hero-ride', { x: -1420 }, { x: 1400, duration: 18, ease: 'none' }).progress(.27);
+    k.loop(gsap.timeline({ repeat: -1, repeatDelay: 1.5 })).fromTo('#hero-ride', { x: -1420 }, { x: 1960, duration: 27, ease: 'none' }).progress(.34);
+    k.all('.app').forEach(function (a, i) {     /* the apps bounce along behind it */
+      gsap.set(a, { rotation: -4, svgOrigin: a.dataset.o });
+      k.offset(k.sway(a, { rotation: 5, y: -7, svgOrigin: a.dataset.o, duration: .42 + (i % 3) * .06 }), 2 + i * .23);
+    });
     k.drift('.hl', 0, { trigger: sheet, start: 'top top+=68', end: 'bottom top' });
     k.watch(sheet);
 
@@ -240,19 +244,17 @@
     egg.classList.add('hi'); clearTimeout(bye); bye = setTimeout(function () { egg.classList.remove('hi'); }, 2600);
   });
 
-  /* ---- stick no bills: a click puts the projector on, another puts the wall back ---- */
-  var stick = one('#stick'), wall = one('#bill-wall'), says = one('#stick-says');
-  wall.addEventListener('click', function () {
-    var lit = stick.classList.toggle('lit');
-    wall.setAttribute('aria-pressed', lit);
-    says.textContent = lit ? 'ஒட்டலையே… படம் காட்டுறோம்!' : '';
-  });
-
-  /* ---- the empty hoarding leads to Book me, with Reels already ticked ---- */
-  one('.k-ad').addEventListener('click', function () { var b = one('#book input[value="Reels"]'); if (b) b.checked = true; });
+  /* ---- the empty hoarding and the spare TV lead to Book me, with the right box already ticked ---- */
+  all('[data-need]').forEach(function (a) { a.addEventListener('click', function () { var b = one('#book input[value="' + a.dataset.need + '"]'); if (b) b.checked = true; }); });
 
   /* ---- posters are rolled down the wall, one after another ---- */
   var pasted = all('.pasted'), ctx;
+  /* fetched a screen ahead: while a poster waits to be rolled down, the browser would hold its picture back */
+  var ahead = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    ahead.disconnect(); all('.pasted img').forEach(function (i) { i.loading = 'eager'; });
+  }, { rootMargin: '120% 0px' });
+  ahead.observe(one('#design'));
   root.addEventListener('walls', function (e) {
     still = e.detail.calm; pose();
     if (ctx) { ctx.revert(); ctx = null; }
@@ -357,7 +359,7 @@
     el.addEventListener('click', function () {
       var d = el.dataset, n;
       show.className = 'show' + (d.large ? ' big' : 'tall' in d ? ' tall' : '');
-      if (see) { see.hidden = !d.more; if (d.more) see.href = d.more; }
+      if (see) { see.hidden = !d.more; if (d.more) { see.href = d.more; see.textContent = 'See it on Instagram'; } }
       if (d.large) { n = new Image(); n.src = d.large; n.alt = one('img', el).alt; }
       else if (d.yt) {
         n = document.createElement('iframe');
@@ -374,6 +376,15 @@
       v.controls = v.autoplay = v.playsInline = true; v.poster = 'assets/img/reel-poster.webp?v=6'; v.src = 'assets/video/showreel.mp4?v=6'; v.setAttribute('aria-label', 'Showreel, 49 seconds');
       show.className = 'show'; if (see) see.hidden = true;
       open(v);
+    });
+  });
+  /* the resume opens on the page; a tap makes it bigger */
+  all('[data-resume]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = new Image(); n.src = b.dataset.resume; n.width = 1500; n.height = 2123; n.alt = b.dataset.alt;
+      n.addEventListener('click', function () { n.classList.toggle('zoom'); });
+      show.className = 'show page'; if (see) { see.hidden = false; see.href = b.dataset.pdf; see.textContent = 'Open the PDF'; }
+      open(n);
     });
   });
   one('.show .shut').addEventListener('click', function () { show.close(); });
